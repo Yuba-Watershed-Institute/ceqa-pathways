@@ -1125,7 +1125,7 @@ footer .colophon {
       </div>
       <div class="ex-foot">
         <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB131" target="_blank" rel="noopener">SB 131 bill text</a>
-        <a href="https://osfm.fire.ca.gov/divisions/community-wildfire-preparedness-and-mitigation/wildland-hazards-and-building-codes/fire-hazard-severity-zones" target="_blank" rel="noopener">FHSZ maps</a>
+        <a href="https://osfm.fire.ca.gov/what-we-do/community-wildfire-preparedness-and-mitigation/fire-hazard-severity-zones" target="_blank" rel="noopener">FHSZ maps</a>
       </div>
     </article>
 
@@ -1414,7 +1414,7 @@ footer .colophon {
           <li><a href="https://www.waterboards.ca.gov/water_issues/programs/cwa401/generalorders/2022/srgo-final-peir-combined.pdf" target="_blank" rel="noopener">SRGO Program EIR</a><span class="meta">State Water Board · restoration §401 streamlining</span></li>
           <li><a href="https://bof.fire.ca.gov/regulations/" target="_blank" rel="noopener">Forest Practice Rules (14 CCR §1038)</a><span class="meta">CAL FIRE / Board of Forestry</span></li>
           <li><a href="https://wildlife.ca.gov/Conservation/Cutting-Green-Tape" target="_blank" rel="noopener">CDFW — Cutting the Green Tape</a><span class="meta">SERP program</span></li>
-          <li><a href="https://osfm.fire.ca.gov/divisions/community-wildfire-preparedness-and-mitigation/wildland-hazards-and-building-codes/fire-hazard-severity-zones" target="_blank" rel="noopener">Fire Hazard Severity Zones</a><span class="meta">OSFM mapper</span></li>
+          <li><a href="https://osfm.fire.ca.gov/what-we-do/community-wildfire-preparedness-and-mitigation/fire-hazard-severity-zones" target="_blank" rel="noopener">Fire Hazard Severity Zones</a><span class="meta">OSFM maps and FHSZ viewer</span></li>
         </ul>
       </div>
 
@@ -1424,6 +1424,15 @@ footer .colophon {
           <li><a href="https://www.gov.ca.gov/2025/03/01/governor-newsom-issues-emergency-proclamation-to-fast-track-wildfire-prevention/" target="_blank" rel="noopener">Mar 2025 Proclamation (EO N-18-25)</a></li>
           <li><a href="https://wildfiretaskforce.org/" target="_blank" rel="noopener">Wildfire &amp; Forest Resilience Task Force</a><span class="meta">2026–2031 Action Plan — public draft, June 2026</span></li>
           <li><a href="https://www.gov.ca.gov/2026/09/29/governor-newsom-signs-legislation-to-accelerate-wildfire-prevention-projects-strengthen-fire-response-and-harden-communities-against-future-disasters/" target="_blank" rel="noopener">Sept 2026 wildfire bill signings</a><span class="meta">Governor’s release: SB 1370, AB 1699 and others</span></li>
+        </ul>
+      </div>
+
+      <div class="resgroup">
+        <h4>Site lookups · Nevada County</h4>
+        <ul>
+          <li><a href="https://nevcounty.maps.arcgis.com/apps/webappviewer/index.html?id=02303c71f45c4bd28b22615ae27c072d" target="_blank" rel="noopener">Nevada County CWPP map</a><span class="meta">County GIS · WUI and other site details</span></li>
+          <li><a href="https://www.nevadacountyca.gov/3829/Community-Wildfire-Protection-Plan" target="_blank" rel="noopener">Nevada County CWPP</a><span class="meta">County OES · the plan and its StoryMap</span></li>
+          <li><a href="https://osfm.fire.ca.gov/what-we-do/community-wildfire-preparedness-and-mitigation/fire-hazard-severity-zones" target="_blank" rel="noopener">Fire Hazard Severity Zones</a><span class="meta">OSFM · zone rating and SRA / LRA</span></li>
         </ul>
       </div>
 
@@ -1563,7 +1572,7 @@ footer .colophon {
       id: 'community', type: 'multi',
       when: p => !onlyPlanning(p),
       q: 'Community setting',
-      sub: 'Select all that apply. SB 131 keys two of its categories to a 30-dwelling-unit community.',
+      sub: 'Select all that apply. SB 131 keys two of its categories to a 30-dwelling-unit community. In Nevada County, look up WUI and other site details in the county’s <a href="https://nevcounty.maps.arcgis.com/apps/webappviewer/index.html?id=02303c71f45c4bd28b22615ae27c072d" target="_blank" rel="noopener">CWPP map</a> (also in Resources).',
       stack: true,
       opts: [
         { v: 'evac', l: 'Along a public evacuation route', d: 'Within 100 ft of the centerline of a public road identified as the egress / evacuation route for 30+ dwelling units' },
@@ -1595,7 +1604,7 @@ footer .colophon {
       sub: 'Select all that apply. These drive the §15300.2 exceptions that defeat categorical exemptions, and the habitat carve-outs in the statutory ones.',
       stack: true,
       opts: [
-        { v: 'listed', l: 'Listed species or mapped critical habitat', d: 'CNDDB occurrences, designated critical habitat, PACs, nesting rookeries, maternity roosts' },
+        { v: 'listed', l: 'Listed species or mapped critical habitat within or adjacent to the proposed project site', d: 'CNDDB occurrences, designated critical habitat, PACs, nesting rookeries, maternity roosts' },
         { v: 'riparian', l: 'Streams, wetlands, meadows or WLPZs', d: 'Any work in or beside watercourses or wetlands' },
         { v: 'chaparral', l: 'Chaparral or coastal sage scrub', d: 'Shrubland types singled out by SB 131(a), SB 1370 and the CalVTP writ' },
         { v: 'cultural', l: 'Known cultural, tribal or historic resources', d: 'Recorded sites, listed historic resources, tribal cultural resources' },
