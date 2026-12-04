@@ -26,6 +26,10 @@ are useful leads but not enough on their own.
 2. Vercel builds a **preview link** for it automatically and posts it on the pull request.
    The preview shows a yellow "draft, pending subcommittee review" banner so it can't be
    mistaken for the live reference.
+   For a pull request from a fork (any outside contributor), Vercel holds the preview until
+   the maintainer approves it, from the Vercel check on the pull request or in the Vercel
+   dashboard. This keeps outside code from building with the project's settings. Pull requests
+   from branches in this repository build without that step.
 3. The maintainer emails that preview link to the subcommittee. Reviewers need only a web
    browser, not a GitHub account.
 4. Once the subcommittee signs off (at a meeting or by email), the maintainer notes who
