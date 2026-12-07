@@ -1161,17 +1161,20 @@ footer .colophon {
       </h3>
       <div class="ex-sub">The workhorse for small fuels &amp; forestry projects — but §15300.2 exceptions apply.</div>
       <div class="ex-body">
-        <p><strong>Scope.</strong> Minor alterations to land, water, and vegetation — thinning, ladder-fuel removal, roadside brushing, fuel break maintenance. Removal of healthy mature scenic trees is barred unless for forestry or agricultural purposes, in which case RPF attestation citing <a class="ext" href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=753&amp;lawCode=PRC" target="_blank" rel="noopener">PRC §753</a> is the standard basis.</p>
+        <p><strong>Scope.</strong> Minor alterations to land, water, and vegetation — thinning, ladder-fuel removal, roadside brushing, fuel break maintenance. Agencies also file it for mastication and for prescribed and cultural burning. Removal of healthy mature scenic trees is barred unless for forestry or agricultural purposes, in which case RPF attestation citing <a class="ext" href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=753&amp;lawCode=PRC" target="_blank" rel="noopener">PRC §753</a> is the standard basis.</p>
         <p><strong>Any §15300.2 exception defeats the exemption — address each in the NOE:</strong></p>
         <p><strong>Sensitive location.</strong> Mapped critical habitat, rare plant communities, riparian zones, or scenic corridors disqualify regardless of project size. Check CNDDB before filing.</p>
         <p><strong>Unusual circumstances.</strong> T&amp;E species, steep-slope erosion from heavy equipment, or other site conditions creating a reasonable possibility of significant effect — document routine conditions and any CDFW consultation.</p>
         <p><strong>Cumulative impact.</strong> Individually minor treatments may fail collectively when one of several planned phases on the same landscape.</p>
         <p><strong>Scenic, historical, hazardous.</strong> Damage to state-designated scenic-highway views, listed historical resources, or Cortese-list sites also disqualifies.</p>
-        <p><strong>Scale.</strong> No hard acreage cap, but large footprints invite challenge — document why overall impact remains minor.</p>
+        <p><strong>Scale.</strong> No hard acreage cap; scale is the lead agency’s call. In a December 2026 sample of 33 Class 4 fuels notices on CEQAnet, most fell between 50 and 300&nbsp;ac (median 85) and three exceeded 300&nbsp;ac (409, 571 and 741&nbsp;ac). The larger the footprint, the more the NOE has to show why the overall impact stays minor. A filed notice shows what an agency was willing to sign, not that it would survive a challenge.</p>
       </div>
       <div class="ex-foot">
         <span>Most common basis for hand-crew fuel-reduction NOEs</span>
         <span>NOE: include RPF attestation (PRC §753) and address each §15300.2 exception</span>
+        <a href="https://ceqanet.lci.ca.gov/2025050934" target="_blank" rel="noopener">Filed example: Serene Lakes shaded fuel break (Nevada County RCD) — 32 ac, hand thinning and chipping</a>
+        <a href="https://ceqanet.lci.ca.gov/2026100723" target="_blank" rel="noopener">Filed example: Grass Valley Collaborative Fuels Reduction (Nevada County RCD) — 128 ac, hand work with pile and broadcast burning</a>
+        <a href="https://ceqanet.lci.ca.gov/2025070336" target="_blank" rel="noopener">Filed example: Tahoe Donner landscape resilience (Truckee Fire) — 300 ac, thinning and mastication</a>
       </div>
     </article>
 
@@ -1887,11 +1890,16 @@ footer .colophon {
       test: p => {
         const f = [];
         if (any(p, 'activities', ['thin', 'defspace', 'roadside', 'fuelbreak', 'hazard', 'restoration'])) f.push(ok('Minor alteration of vegetation — thinning, brushing, fuel-break maintenance'));
-        if (has(p, 'activities', 'rxfire') && !any(p, 'activities', ['thin', 'defspace', 'roadside', 'fuelbreak', 'hazard'])) f.push(chk('Class 4 is rarely the basis for broadcast burning — look to SB 131(a), the CalVTP PEIR or a CAL FIRE VMP agreement'));
+        if (has(p, 'activities', 'rxfire') && !any(p, 'activities', ['thin', 'defspace', 'roadside', 'fuelbreak', 'hazard'])) f.push(chk('Prescribed and cultural burning is filed under Class 4 in practice — 11 of 39 sampled notices include it and two are burn-only. Confirm the burn stays a minor alteration: low intensity, control lines on existing roads or hand-cut line. SB 131(a), the CalVTP PEIR or a CAL FIRE VMP agreement may fit better'));
         if (has(p, 'activities', 'roads')) f.push(no('New permanent roads or major grading are outside Class 4'));
-        if (has(p, 'activities', 'herbicide')) f.push(chk('Herbicide use is not addressed by Class 4 — many agencies pair it with a separate analysis or avoid Class 4'));
+        if (has(p, 'activities', 'herbicide')) f.push(chk('Herbicide is not named in §15304. Some agencies do file Class 4 with herbicide (4 of 39 sampled notices) — expect to explain why its use stays minor, or pair it with a separate analysis'));
         const a = acresLE(p, 50);
-        f.push(a === true ? ok('Small footprint') : acresLE(p, 300) ? chk('No acreage cap, but 50 – 300 ac invites challenge — document why overall impact stays minor') : p.acres ? no('At this scale a “minor alteration” finding is hard to defend — CalVTP or a standard document fits better') : chk('Scale matters — large footprints weaken the “minor” finding'));
+        // Scale bands follow the Dec 2026 CEQAnet sample (docs/ceqanet-class4-sample.md): no legal cap; the 1,000-ac line is a judgment call.
+        f.push(a === true ? ok('Small footprint')
+          : acresLE(p, 300) ? chk('No acreage cap. 50 – 300 ac is the usual range in filed notices (21 of 33 sampled); the lead agency decides whether the overall impact stays minor — document why')
+          : acresLE(p, 1000) ? chk('Over 300 ac is less common under Class 4 but is filed (sampled notices at 409, 571 and 741 ac). Expect to show why the alteration is still minor, or compare CalVTP')
+          : p.acres ? no('No sampled fuels notice exceeds 741 ac — over 1,000 ac a “minor alteration” finding is hard to defend; CalVTP or a standard document fits better')
+          : chk('Scale matters — large footprints weaken the “minor” finding'));
         const w = withinFt(p, 100);
         f.push(w === true ? ok('Fits the §15304(i) fuel-management example (30 ft, or 100 ft where the fire agency requires it)') : doc('Beyond the §15304(i) 30 / 100-ft example — rely on the general minor-alteration language and the forestry carve-out, with RPF attestation (PRC §753)'));
         // Ground disturbance (Dec 2026 retreat feedback): the method, not only the acreage, decides whether the alteration stays minor.

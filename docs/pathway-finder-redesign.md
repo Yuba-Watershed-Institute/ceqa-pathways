@@ -108,7 +108,7 @@ AB 1699 entries rely on the page's existing Oct 2026 content (bill text on legin
 | **SERP** §21080.56 | purpose is structure protection / defensible space / evacuation corridor; fuels-driven project with none of the restoration elements in place; no non-habitat construction | fuels-driven project that could be redesigned around habitat (Sierra Foothill precedent); any restoration element missing (named species, ecological prescriptions, maintenance and monitoring plan, survey budget); defensible-space or roadside components; commercial sale; determinations before Jan 1, 2030 |
 | **Existing document** | — | §15162 no-new-impacts test |
 | **Class 33** §15333 | ≤5 ac; purpose is structure protection / defensible space / evacuation corridor; no hazardous materials | fuels-driven project that could be redesigned around habitat; listed species impact not significant |
-| **Class 4** §15304 | no new roads/major grading; >300 ac; mapped critical habitat / listed species (§15300.2(a)); scenic highway; Cortese list | Rx fire only; herbicide; 50–300 ac; ground-disturbing equipment work or method undecided; cultural, riparian, steep slopes; records not checked |
+| **Class 4** §15304 | no new roads/major grading; >1,000 ac (judgment line, see open question 7); mapped critical habitat / listed species (§15300.2(a)); scenic highway; Cortese list | Rx fire only; herbicide; 50–1,000 ac; ground-disturbing equipment work or method undecided; cultural, riparian, steep slopes; records not checked |
 | **Class 1** §15301 | must be maintenance of an existing treatment; no herbicide (§15301(h)); no new roads; scenic / Cortese | cultural; listed species as unusual circumstance |
 | **Class 7/8** | regulatory agency lead; no road construction | "construction activities" exclusion |
 | **§15269 emergency** | a current declaration covers the work | near-term action, not a long-term project (§15269(c)) |
@@ -200,6 +200,17 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    300 ac (prescribed burning, for one); what matters is whether the method affects
    resources. A ground-disturbance question (`method`) now feeds Class 4. The acreage
    cut-offs are unchanged for now, pending a sample of Class 4 NOEs from CEQAnet.
+   **Dec 2026 update 2: the sample is in** (`docs/ceqanet-class4-sample.md`, 44 notices).
+   Of 33 wholly Class 4 fuels notices with an acreage, 9 were 50 ac or less, 21 were between
+   50 and 300 ac (median 85), and 3 were larger (409, 571 and 741 ac). Eleven of 39 include
+   prescribed, broadcast or cultural burning and two are burn-only; four include herbicide.
+   The engine now scores 50–1,000 ac as *confirm* (with different wording below and above
+   300 ac) and only >1,000 ac as *unlikely*. The 1,000-ac line has no legal basis: it is a
+   judgment call set just above the largest sampled fuels notice, and the subcommittee
+   should say whether to keep it. The "rarely the basis for broadcast burning" finding is
+   replaced by one that says burning is filed under Class 4 and asks the user to confirm
+   the burn stays minor. Question 6 is still open: 50–300 ac stays *confirm*, so a typical
+   Class 4 project scores *Possible*, not *Likely*.
 8. **Pre-existing, out of scope:** the site CSP (`next.config.js` `style-src` / `font-src`)
    does not allow `fonts.googleapis.com` / `fonts.gstatic.com`, so the page's Newsreader /
    IBM Plex fonts are blocked and it renders in fallback fonts. Either self-host the fonts
