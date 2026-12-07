@@ -1167,7 +1167,7 @@ footer .colophon {
         <p><strong>Unusual circumstances.</strong> T&amp;E species, steep-slope erosion from heavy equipment, or other site conditions creating a reasonable possibility of significant effect — document routine conditions and any CDFW consultation.</p>
         <p><strong>Cumulative impact.</strong> Individually minor treatments may fail collectively when one of several planned phases on the same landscape.</p>
         <p><strong>Scenic, historical, hazardous.</strong> Damage to state-designated scenic-highway views, listed historical resources, or Cortese-list sites also disqualifies.</p>
-        <p><strong>Scale.</strong> No hard acreage cap; scale is the lead agency’s call. In a December 2026 sample of 33 Class 4 fuels notices on CEQAnet, most fell between 50 and 300&nbsp;ac (median 85) and three exceeded 300&nbsp;ac (409, 571 and 741&nbsp;ac). The larger the footprint, the more the NOE has to show why the overall impact stays minor. A filed notice shows what an agency was willing to sign, not that it would survive a challenge.</p>
+        <p><strong>Scale.</strong> No hard acreage cap; scale is the lead agency’s call. In a count of fuels and forest notices filed on CEQAnet for six Sierra counties from 2022 through 2026, 143 of 205 projects cited Class 4. Of the 100 that gave an acreage, 54 were 50&nbsp;ac or less, 33 were between 50 and 300&nbsp;ac, eight were between 300 and 1,000&nbsp;ac, and five exceeded 1,000&nbsp;ac (the largest about 2,300&nbsp;ac). The larger the footprint, the more the NOE has to show why the overall impact stays minor. A filed notice shows what an agency was willing to sign, not that it would survive a challenge.</p>
       </div>
       <div class="ex-foot">
         <span>Most common basis for hand-crew fuel-reduction NOEs</span>
@@ -1890,15 +1890,15 @@ footer .colophon {
       test: p => {
         const f = [];
         if (any(p, 'activities', ['thin', 'defspace', 'roadside', 'fuelbreak', 'hazard', 'restoration'])) f.push(ok('Minor alteration of vegetation — thinning, brushing, fuel-break maintenance'));
-        if (has(p, 'activities', 'rxfire') && !any(p, 'activities', ['thin', 'defspace', 'roadside', 'fuelbreak', 'hazard'])) f.push(chk('Prescribed and cultural burning is filed under Class 4 in practice — 11 of 39 sampled notices include it and two are burn-only. Confirm the burn stays a minor alteration: low intensity, control lines on existing roads or hand-cut line. SB 131(a), the CalVTP PEIR or a CAL FIRE VMP agreement may fit better'));
+        if (has(p, 'activities', 'rxfire') && !any(p, 'activities', ['thin', 'defspace', 'roadside', 'fuelbreak', 'hazard'])) f.push(chk('Prescribed and cultural burning is filed under Class 4 in practice — 32 of 143 Class 4 fuels notices in a six-county count include it and 17 are burn-only. Confirm the burn stays a minor alteration: low intensity, control lines on existing roads or hand-cut line. SB 131(a), the CalVTP PEIR or a CAL FIRE VMP agreement may fit better'));
         if (has(p, 'activities', 'roads')) f.push(no('New permanent roads or major grading are outside Class 4'));
-        if (has(p, 'activities', 'herbicide')) f.push(chk('Herbicide is not named in §15304. Some agencies do file Class 4 with herbicide (4 of 39 sampled notices) — expect to explain why its use stays minor, or pair it with a separate analysis'));
+        if (has(p, 'activities', 'herbicide')) f.push(chk('Herbicide is not named in §15304. Some agencies do file Class 4 with herbicide (14 of 143 Class 4 fuels notices in a six-county count) — expect to explain why its use stays minor, or pair it with a separate analysis'));
         const a = acresLE(p, 50);
-        // Scale bands follow the Dec 2026 CEQAnet sample (docs/ceqanet-class4-sample.md): no legal cap; the 1,000-ac line is a judgment call.
+        // Scale bands follow the Dec 2026 six-county CEQAnet count (docs/ceqanet-class4-sample.md): no legal cap; the 1,000-ac line is a judgment call.
         f.push(a === true ? ok('Small footprint')
-          : acresLE(p, 300) ? chk('No acreage cap. 50 – 300 ac is the usual range in filed notices (21 of 33 sampled); the lead agency decides whether the overall impact stays minor — document why')
-          : acresLE(p, 1000) ? chk('Over 300 ac is less common under Class 4 but is filed (sampled notices at 409, 571 and 741 ac). Expect to show why the alteration is still minor, or compare CalVTP')
-          : p.acres ? no('No sampled fuels notice exceeds 741 ac — over 1,000 ac a “minor alteration” finding is hard to defend; CalVTP or a standard document fits better')
+          : acresLE(p, 300) ? chk('No acreage cap. A third of filed Class 4 fuels notices fall between 50 and 300 ac (33 of 100 reporting acreage in a six-county count); the lead agency decides whether the overall impact stays minor — document why')
+          : acresLE(p, 1000) ? chk('Over 300 ac is less common under Class 4 but is filed (13 of 100 notices reporting acreage in a six-county count). Expect to show why the alteration is still minor, or compare CalVTP')
+          : p.acres ? no('Over 1,000 ac is uncommon under Class 4: 5 of 100 notices reporting acreage in a six-county count, the largest about 2,300 ac. A “minor alteration” finding is harder to defend at this scale — compare CalVTP or a standard document')
           : chk('Scale matters — large footprints weaken the “minor” finding'));
         const w = withinFt(p, 100);
         f.push(w === true ? ok('Fits the §15304(i) fuel-management example (30 ft, or 100 ft where the fire agency requires it)') : doc('Beyond the §15304(i) 30 / 100-ft example — rely on the general minor-alteration language and the forestry carve-out, with RPF attestation (PRC §753)'));

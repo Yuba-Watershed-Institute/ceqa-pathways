@@ -1,45 +1,113 @@
-# CEQAnet sample: Class 4 notices for forest and fuels projects
+# CEQAnet evidence: how fuels and forest projects are exempted in practice
 
-Data: [`ceqanet-class4-sample.csv`](ceqanet-class4-sample.csv) (44 records, compiled Dec 7, 2026).
+Compiled December 7, 2026. Two data files sit beside this note:
+
+| File | What it is |
+|---|---|
+| [`ceqanet-fuels-notices-2022-2026.csv`](ceqanet-fuels-notices-2022-2026.csv) | **Six-county count.** Every fuels or forest notice of exemption found on CEQAnet for Nevada, Placer, Sierra, Yuba, El Dorado and Plumas counties, Jan 3, 2022 to Dec 7, 2026 (303 rows). The figures on the site come from this file. |
+| [`ceqanet-class4-sample.csv`](ceqanet-class4-sample.csv) | **Earlier convenience sample.** 44 notices found through web search, wider than six counties, with detail read from the notice PDFs. Kept for the detail; not used for counts. |
 
 ## Why
 
 At the Dec 4, 2026 retreat the subcommittee asked how Class 4 (Guidelines §15304) is used in
 practice for forest and fuels work: how large, with what methods, and with what resource
-review. This sample is the evidence for the finder's Class 4 rules and a source of example
-projects for the exemption cards.
+review. This is the evidence for the finder's Class 4 rules and a source of example projects.
 
-## How it was built
+## The six-county count
 
-- CEQAnet's search page could not be used (it is behind a check against automated traffic),
-  so records were found through web searches restricted to `ceqanet.lci.ca.gov` and then read
-  one at a time.
-- 25 records were read from their CEQAnet record pages. 19 were read from the text of the
-  filed notice PDF, because only the attachment turned up in search.
-- Search terms favoured Nevada and Placer counties, then other Sierra Nevada counties, plus
-  Sierra Nevada Conservancy and CAL FIRE as lead agencies.
+### How it was built
 
-## Columns worth explaining
+1. Chris Friedel exported CEQAnet's advanced-search results as CSV, one county at a time:
+   document type "notice of exemption", all dates from 2022 on. Six files, 4,226 rows.
+2. Rows were de-duplicated by document link: 3,615 unique notices.
+3. 94 notices listing more than ten counties (statewide programs) were set aside.
+4. A keyword screen on title, description and reasons (fuel reduction, fuel break,
+   mastication, prescribed fire, forest health, vegetation management, defensible space,
+   hazard tree, thinning, reforestation and similar) left 375 candidates.
+5. Each candidate was read by title, and by description where the title was unclear, and
+   put in one category:
 
-- `class4`: `yes`, `partly` (Class 4 for the non-federal part, PRC §4799.05(d)(1) for the
-  federal part), or `no` (kept as a comparison record).
-- `disturbance_level`: my reading of the methods, using the finder's categories: `hand`,
-  `light` (off-road equipment such as masticators and tracked chippers), `heavy` (tractor
-  piling, skid trails, dozer line, road grading), `burn` (burning only). It is not a field in
-  the notices.
-- `resource_checks`: what the notice itself says. A notice is a one-to-three page summary, so
-  "none named" does not mean no survey was done.
+| Category | Notices |
+|---|---|
+| Fuels or forest treatment | 218 (205 projects once repeat filings are removed) |
+| Post-fire recovery (salvage, reforestation, hazard trees, debris) | 36 |
+| Planning or capacity grant | 41 |
+| Restoration that is not fuels work | 8 |
+| Unrelated (dropped from the file) | 72 |
 
-## Limits
+### What it shows
 
-- This is a convenience sample, not a random one. It over-represents the Truckee area, the
-  Sierra Nevada Conservancy and CAL FIRE, and it cannot support statements about how common
-  anything is statewide.
-- A filed notice shows what an agency was willing to sign. It does not show the exemption
-  would survive a challenge.
-- Four notices are poor scans (Scotts Flat, Martis Peak, TTAD Western Fuel Break, Sawmill).
-  Their fields were read from OCR text and should be checked against the PDF before quoting.
-- Six records have no exact date; the year or month comes from the file or document number
-  and is marked in `notes`.
-- Two records are outside the Sierra Nevada (Modoc, San Bernardino) and one is reforestation,
-  not fuels. They are flagged in `scope` or `notes`.
+Among the 205 fuels or forest treatment projects:
+
+| Exemption cited (a notice can cite several) | Projects |
+|---|---|
+| Class 4, §15304 | 143 (70%) |
+| NEPA-based statutory exemption, PRC §4799.05(d) | 41 |
+| Class 1, §15301 | 18 |
+| SB 131, PRC §21080.49 | 10 |
+| Class 7, §15307 | 5 |
+| SERP, PRC §21080.56 | 2 |
+
+Among the 143 Class 4 projects:
+
+- **Scale.** 100 gave an acreage (75 in the acres field, 25 only in the description). 54 were
+  50 ac or less, 33 between 50 and 300 ac, 8 between 300 and 1,000 ac, and 5 over 1,000 ac.
+  The median is 43 ac. The five largest: Garden Valley Fuels Reduction (up to about 2,300 ac),
+  Fire Adapted 50 Phase III (1,950), Eastern Plumas Wildfire Protection (1,536), Northstar
+  2024–2029 program (1,514) and Emigrant Gap Demonstration State Forest Fuelbreak (1,157).
+- **Burning.** 32 include prescribed or cultural fire; 17 are burn-only, most of them Placer
+  County RCD's Prescribed Burning on Private Lands notices.
+- **Other methods named.** Hand work 64, chipping 54, mechanical 36, mastication 33, pile
+  burning 32, herbicide 14, grazing 5.
+- **Resource review.** Only 3 name a survey or records search in the fields CEQAnet exports.
+
+Nevada County: 61 treatment projects, of which 38 cite Class 4, 10 the NEPA-based exemption,
+9 SB 131 and 8 Class 1. Nine of the ten SB 131 notices in the whole count are in Nevada County.
+
+Post-fire recovery is a separate pattern: of 32 projects, 16 used an emergency exemption and 8
+used Class 4, some of them very large (reforestation of about 9,200 ac; recovery work of
+1,100 and 1,200 ac).
+
+### Columns worth explaining
+
+- `category`: assigned by reading, as above. `repeat_filing` marks a later filing for a project
+  already in the file (an amendment, or the same notice filed for a second county).
+- `exemptions`: parsed from the exemption status and citation fields. `citation_as_filed` keeps
+  the first 160 characters of what the agency typed.
+- `acres` and `acres_source`: `field` is CEQAnet's acres field; `description` means the figure
+  was pulled from the description text and is less certain.
+- `methods`, `disturbance_level`, `names_survey_or_records_search`: keyword matches on the
+  description and reasons. `disturbance_level` uses the finder's categories (`hand`, `light`,
+  `heavy`, `burn only`).
+
+### Limits
+
+- **CEQAnet is not every notice.** A local agency may file a notice only with its county
+  clerk. This count covers what reached the State Clearinghouse.
+- **The keyword screen can miss projects** whose title and description use none of the terms.
+- **Categories are one reader's judgment** from titles and summaries, not from the full notice.
+- **Method and survey figures are floors.** They come from short summary fields; 41 Class 4
+  notices name no method at all, and a notice that names no survey may still have had one.
+- **Acreage is what the notice states.** It may be a project area, not the area treated, and
+  30% of Class 4 notices give none.
+- **A filed notice is not a tested one.** It shows what an agency was willing to sign, not that
+  the exemption would survive a challenge.
+- The raw exports are not in the repository. They contain agency staff contact details.
+
+## The earlier convenience sample
+
+Built before the exports were available. CEQAnet's search page could not be used (it is behind
+a check against automated traffic), so records were found through web searches restricted to
+`ceqanet.lci.ca.gov` and read one at a time: 25 from record pages and 19 from the text of the
+filed notice PDF. It favours Nevada and Placer counties, the Sierra Nevada Conservancy and
+CAL FIRE, and reaches into Butte, Amador, Calaveras, Tuolumne, Mariposa and Fresno counties.
+
+Use it for detail the export lacks, not for counts:
+
+- Five notices cite a Forest Practice §1038 exemption alongside Class 4.
+- Five name specific resource review (a CNDDB search, an archaeological survey report, a
+  nesting-bird condition).
+- `disturbance_level` and `resource_checks` are read from the notice text, not keyword-matched.
+
+Four of its notices are poor scans (Scotts Flat, Martis Peak, TTAD Western Fuel Break, Sawmill);
+check them against the PDF before quoting. Six have only an approximate date, marked in `notes`.

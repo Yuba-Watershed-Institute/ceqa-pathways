@@ -200,17 +200,18 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    300 ac (prescribed burning, for one); what matters is whether the method affects
    resources. A ground-disturbance question (`method`) now feeds Class 4. The acreage
    cut-offs are unchanged for now, pending a sample of Class 4 NOEs from CEQAnet.
-   **Dec 2026 update 2: the sample is in** (`docs/ceqanet-class4-sample.md`, 44 notices).
-   Of 33 wholly Class 4 fuels notices with an acreage, 9 were 50 ac or less, 21 were between
-   50 and 300 ac (median 85), and 3 were larger (409, 571 and 741 ac). Eleven of 39 include
-   prescribed, broadcast or cultural burning and two are burn-only; four include herbicide.
-   The engine now scores 50–1,000 ac as *confirm* (with different wording below and above
-   300 ac) and only >1,000 ac as *unlikely*. The 1,000-ac line has no legal basis: it is a
-   judgment call set just above the largest sampled fuels notice, and the subcommittee
-   should say whether to keep it. The "rarely the basis for broadcast burning" finding is
-   replaced by one that says burning is filed under Class 4 and asks the user to confirm
-   the burn stays minor. Question 6 is still open: 50–300 ac stays *confirm*, so a typical
-   Class 4 project scores *Possible*, not *Likely*.
+   **Dec 2026 update 2: the count is in** (`docs/ceqanet-class4-sample.md`). In CEQAnet
+   notices of exemption for Nevada, Placer, Sierra, Yuba, El Dorado and Plumas counties,
+   Jan 2022 to Dec 2026, 143 of 205 fuels and forest treatment projects cited Class 4. Of
+   the 100 that gave an acreage, 54 were 50 ac or less, 33 were between 50 and 300 ac, 8
+   were between 300 and 1,000 ac and 5 exceeded 1,000 ac (largest about 2,300 ac; median
+   43). Thirty-two include prescribed or cultural fire, 17 of them burn-only; 14 include
+   herbicide. The engine now scores 50–1,000 ac as *confirm* and only >1,000 ac as
+   *unlikely*. The 1,000-ac line has no legal basis and five filed notices sit above it,
+   so the subcommittee should say whether to keep it, raise it, or drop it. The "rarely
+   the basis for broadcast burning" finding is replaced by one that says burning is filed
+   under Class 4 and asks the user to confirm the burn stays minor. Question 6 is still
+   open: 50–300 ac stays *confirm*, so only projects of 50 ac or less score *Likely*.
 8. **Pre-existing, out of scope:** the site CSP (`next.config.js` `style-src` / `font-src`)
    does not allow `fonts.googleapis.com` / `fonts.gstatic.com`, so the page's Newsreader /
    IBM Plex fonts are blocked and it renders in fallback fonts. Either self-host the fonts
