@@ -1704,6 +1704,8 @@ footer .colophon {
   function isCeqaProject (p) { return p.trigger ? p.trigger !== 'none' : null; }
   function isPublicLead (p) { return !!p.trigger && p.trigger !== 'none' && p.trigger !== 'unsure'; }
   function fpaApplies (p) { return has(p, 'activities', 'commercial') && (p.land === 'private' || p.land === 'public' || p.land === 'mixed'); }
+  // Work keyed to roads or structures: roadside, defensible-space or hazard-tree work, an evacuation route, or within 300 ft of structures.
+  function roadOrStructureFocused (p) { return any(p, 'activities', ['roadside', 'defspace', 'hazard']) || has(p, 'community', 'evac') || withinFt(p, 300) === true; }
 
   // finding constructors: ok (meets), chk (confirm), no (fails)
   const ok  = t => ({ s: 'ok', t });
@@ -1984,9 +1986,11 @@ footer .colophon {
     {
       id: 'fpa-b', kind: 'forest', tag: 'programmatic', card: '#ex-8',
       name: 'FPR §1038(b) — dead, dying or diseased', cite: '14 CCR §1038(b)',
-      gate: p => fpaApplies(p) && (has(p, 'timber', 'deaddying') || has(p, 'activities', 'hazard')),
-      test: p => [
-        has(p, 'timber', 'deaddying') ? ok('Dead, dying or diseased trees under 10 % of average stand volume per acre') : chk('Only dead, dying or diseased trees qualify, under 10 % of average stand volume per acre'),
+      // Shown only for road- or structure-focused work: a local-practice screen, not a limit in the rule text.
+      gate: p => fpaApplies(p) && has(p, 'timber', 'deaddying') && roadOrStructureFocused(p),
+      test: () => [
+        ok('Dead, dying or diseased trees under 10 % of average stand volume per acre'),
+        ok('Work is focused on roads or structures — where local practitioners report this exemption is used. The rule text itself sets no distance limit'),
         doc('Slash and debris removal outside WLPZs; LTO notice to CAL FIRE')
       ]
     },
@@ -2080,6 +2084,7 @@ footer .colophon {
   function sideNotes (p) {
     const n = [];
     if (has(p, 'activities', 'commercial')) n.push(p.land === 'federal' ? 'Federal timber sales run under NEPA and federal contracting — the Forest Practice Act does not apply on federal land.' : '<strong>Engage an RPF early.</strong> A Registered Professional Forester must prepare or co-sign every Forest Practice document and stump-mark most §1038 exemptions.');
+    if (fpaApplies(p) && has(p, 'timber', 'deaddying') && !roadOrStructureFocused(p)) n.push('<strong>FPR §1038(b)</strong> (dead, dying or diseased trees, under 10 % of volume) is not listed: local practitioners report it is used for work along roads and near structures. The rule text sets no distance limit — ask the CAL FIRE unit’s Forest Practice inspector whether it could cover this harvest.');
     if (has(p, 'activities', 'rxfire')) n.push('Burn permits, smoke-management plans and air-district approvals are separate from CEQA. <strong>AB 1699 (PRC §21080.49.1)</strong> exempts CAL FIRE’s own actions assisting a burn; it does not exempt your burn.');
     if (has(p, 'resources', 'riparian')) n.push('Expect a CDFW §1602 agreement and a Water Board 401 / WDR (the SRGO general order for restoration) whatever the CEQA pathway.');
     if (has(p, 'resources', 'listed')) n.push('CESA take authorization is separate from CEQA. Where take is likely, SB 1370 is unavailable and Class 33 / Class 4 become hard to defend.');
@@ -2179,15 +2184,18 @@ footer .colophon {
         body: `<p>With no public money and no discretionary approval, CEQA does not reach the work. Keep a short memo to file explaining why.${fpaApplies(p) ? ' <strong>The Forest Practice Act still applies</strong> to the commercial component on non-federal land — see the Forest Practice fits below.' : ''}${has(p, 'activities', 'rxfire') ? ' If CAL FIRE assists the burn, its assistance is exempt under PRC §21080.49.1 (AB 1699).' : ''}</p>` };
     }
     const best = ev.ceqaRows.find(r => r.fit === 'likely') || ev.ceqaRows.find(r => r.fit === 'possible');
-    const forest = fpaApplies(p) ? (ev.forestRows.find(r => r.fit === 'likely') || ev.forestRows.find(r => r.fit === 'possible') || ev.forestRows[0]) : null;
+    // Name a Forest Practice document only when it scores Likely; otherwise leave the choice to the RPF.
+    const fpa = fpaApplies(p);
+    const forest = fpa ? (ev.forestRows.find(r => r.fit === 'likely') || null) : null;
+    const noForest = 'no notice exemption is a clear fit from these answers, so have an RPF choose from the Forest Practice fits below';
     if (!best) {
       return { tag: 'standard', tagLabel: 'Standard CEQA document', title: 'Nothing streamlined fits cleanly — plan on an Initial Study.',
-        body: `<p>No exemption or programmatic tier survives this profile. Prepare an Initial Study leading to a Negative Declaration, MND or EIR, and file a Notice of Determination.${forest ? ` <strong>The commercial component runs under the Forest Practice Act</strong> — lead with ${esc(forest.pw.name)}.` : ''}</p>` };
+        body: `<p>No exemption or programmatic tier survives this profile. Prepare an Initial Study leading to a Negative Declaration, MND or EIR, and file a Notice of Determination.${fpa ? ` <strong>The commercial component runs under the Forest Practice Act</strong> — ${forest ? `lead with ${esc(forest.pw.name)}` : noForest}.` : ''}</p>` };
     }
     const verb = best.fit === 'likely' ? 'Lead with' : 'Test';
     const kindWord = { statutory: 'Statutory exemption', categorical: 'Categorical exemption', programmatic: 'Programmatic tier', standard: 'Standard document' }[best.pw.kind];
     let body = `<p><strong>${esc(kindWord)}</strong> · ${esc(best.pw.cite)}. ${best.fit === 'likely' ? 'Every condition the profile can check is met; the remaining items are documentation.' : 'No condition is unmet, but items below still need confirming before you rely on it.'}</p>`;
-    if (forest) body += `<p><strong>Forest Practice is the foundation</strong> for the commercial component — ${esc(forest.pw.name)} is the closest fit; the CEQA exemption layers on top for the public agency’s decision.</p>`;
+    if (fpa) body += `<p><strong>Forest Practice is the foundation</strong> for the commercial component — ${forest ? `${esc(forest.pw.name)} is the closest fit` : noForest}; the CEQA exemption layers on top for the public agency’s decision.</p>`;
     const alt = ev.ceqaRows.filter(r => r !== best && r.fit !== 'unlikely').slice(0, 2);
     if (alt.length) body += `<p class="result-alt">Also in play: ${alt.map(r => `<a href="${r.pw.card}">${esc(r.pw.name)}</a>`).join(' · ')}.</p>`;
     return { tag: best.pw.tag, tagLabel: `${best.fit === 'likely' ? 'Recommended' : 'Candidate'} · ${kindWord}`, title: `${verb} ${best.pw.name}.`, body };

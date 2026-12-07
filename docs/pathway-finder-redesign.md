@@ -86,7 +86,10 @@ standard. Statutory exemptions lead because §15300.2 does not reach them; SB 13
 behind the categoricals because it is a state application with a two-year window and no
 posted process yet; CalVTP sits last among the streamlined options because a PSA is the
 heaviest of them. If the project has a commercial component on non-federal land, the
-headline also names the closest Forest Practice fit as the foundation.
+headline also names a Forest Practice fit as the foundation, but only one that scores
+*Likely*. When none does, it says no notice exemption is a clear fit and leaves the
+choice to an RPF (Dec 2026; before that it named the first *Possible* in list order,
+which put §1038(b) in headlines it did not belong in).
 
 ### Rule matrix (what each pathway checks)
 
@@ -111,7 +114,7 @@ AB 1699 entries rely on the page's existing Oct 2026 content (bill text on legin
 | **SB 1370** §§4240–4243 | start inside Jan 1, 2027 – Jan 1, 2029; not "none" for plan identification; no pesticides; ≥1,000 ac forest; Rx fire in chaparral/CSS; defensible space >200 ft | plan identification unknown (CWPP priority areas?); CESA/NPPA take permit; fuel break ≤300 ft wide; roadside ≤100 ft; federal land |
 | **CalVTP PEIR** | federal responsibility area | non-public proponent; LRA until the SPEIR is certified; commercial timber; new roads; chaparral/CSS (SPR CHAP-CSS-1) |
 | **§1038(c)** | >300 ft from structures | 150–300 ft under (c)(6) |
-| **§1038(b)** | — | dead/dying/diseased <10 % of volume |
+| **§1038(b)** | — (scored only when the stand is mostly dead/dying/diseased <10 % of volume **and** the work is road- or structure-focused: roadside, defensible-space or hazard-tree work, an evacuation route, or within 300 ft of structures) | — |
 | **§1038(d)** | >500 ac | — |
 | **§1038(e)** | >300 ac per ownership per watershed per 5 yr | oak woodland stand conditions; conifers >30″ only where necessary |
 | **§1038.3** | FHSZ not Mod/High/VH; >500 ac; live trees >30″ | — |
@@ -181,6 +184,14 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    does not allow `fonts.googleapis.com` / `fonts.gstatic.com`, so the page's Newsreader /
    IBM Plex fonts are blocked and it renders in fallback fonts. Either self-host the fonts
    (as `public/maps` does) or add the origins.
+9. **§1038(b) is screened by local practice, not by the rule (Dec 2026).** Reviewers at the
+   Dec 4, 2026 subcommittee retreat said §1038(b) is really only used near structures and
+   roads and should not appear for projects that are not focused there. The rule text
+   (14 CCR §1038(b)) has no distance limit: it covers dead, dying or diseased trees of any
+   size under 10 % of average volume per acre. The engine now hides §1038(b) unless the
+   work is road- or structure-focused, says so in the finding, and prints a side note when
+   a dead/dying stand is selected but the exemption is hidden. Confirm the practice reading
+   with the CAL FIRE unit's Forest Practice inspector.
 
 ## Maintaining the engine
 
