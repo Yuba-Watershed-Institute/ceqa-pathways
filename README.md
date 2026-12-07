@@ -11,7 +11,7 @@ Prepared by the Permitting & Environmental Compliance Subcommittee of the **Neva
 
 ## What this is
 
-A single-page web reference that maps every available CEQA pathway for forest health and fuels reduction projects — streamlined exemptions, programmatic tiers, Forest Practice documents, and the standard Initial Study → ND/MND/EIR route. It's updated through the 2025–26 legislative session, including **SB 131**, the **March 2025 Emergency Proclamation** framework and its 2026 statutory successor **SB 1370**, and the June 2026 draft state Wildfire and Landscape Resilience Action Plan.
+A single-page web reference that maps every available CEQA pathway for forest health and fuels reduction projects — streamlined exemptions, programmatic tiers, Forest Practice documents, and the standard Initial Study → ND/MND/EIR route. It's updated through the 2025–26 legislative session, including **SB 131**, the **March 2025 Emergency Proclamation** framework and its 2026 statutory successor **SB 1370**, and the state's final Wildfire and Landscape Resilience Action Plan (November 2026).
 
 The page replaces a dense two-page PDF reference with something easier to read, easier to share, and easier to navigate:
 
