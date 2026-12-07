@@ -870,7 +870,7 @@ footer .colophon {
     <h1>CEQA decision pathways for <em>forest health &amp; fuels reduction</em> projects.</h1>
     <p class="hero-lede">A working map of the streamlined exemptions, programmatic tiers, and standard CEQA documents available to California forest projects — updated for SB&nbsp;131 (2025), the March&nbsp;2025 Emergency Proclamation framework and its 2026 statutory successor SB&nbsp;1370, and the June&nbsp;2026 draft state Wildfire and Landscape Resilience Action Plan.</p>
     <dl class="hero-meta">
-      <div><dt>Pathway finder</dt><dd>Up to 14 profile questions</dd></div>
+      <div><dt>Pathway finder</dt><dd>Up to 16 profile questions</dd></div>
       <div><dt>Exemption menu</dt><dd>8 cards · 20+ pathways scored</dd></div>
       <div><dt>Status</dt><dd>Current as of December 2026</dd></div>
       <div><dt>Prepared by</dt><dd>Permitting &amp; Env. Compliance Subcommittee, Nevada County QWSG</dd></div>
@@ -1326,7 +1326,7 @@ footer .colophon {
           <div>
             <span class="tag">Coming Jan 2027 · SB 1370</span>
             <h4>Plan-identified fuels projects: line up SB 1370 consolidated review.</h4>
-            <p>From Jan&nbsp;1, 2027 until the authority lapses Jan&nbsp;1, 2029, projects identified in a community wildfire preparedness plan or a plan adopted by a local agency can seek a single CNRA/CalEPA expedited authorization, with no CEQA document. Whether the Nevada County CWPP’s priority-area approach counts as “identifying” a specific project is an open question; confirm it with CAL&nbsp;FIRE / CNRA once the application process is posted. Plan for the 20-day public comment window, the &lt;1,000-ac cap on forest projects, the pesticide exclusion, local ordinance consistency, and continued Forest Practice Act compliance for any timber operations. The window is only two years, so projects that are shovel-ready will benefit most.</p>
+            <p>From Jan&nbsp;1, 2027 until the authority lapses Jan&nbsp;1, 2029, projects identified in a community wildfire preparedness plan or a plan adopted by a local agency can seek a single CNRA/CalEPA expedited authorization, with no CEQA document. The Nevada County CWPP identifies projects by area, not by list: projects inside its mapped High or Highest Priority areas are considered identified by the plan (see the “Wildfire Risk Reduction Priority Areas” layer of the <a href="https://nevcounty.maps.arcgis.com/apps/webappviewer/index.html?id=02303c71f45c4bd28b22615ae27c072d" target="_blank" rel="noopener">CWPP map</a>). Whether the state review team accepts identification by priority area is not yet settled; confirm it with CAL&nbsp;FIRE / CNRA once the application process is posted. Plan for the 20-day public comment window, the &lt;1,000-ac cap on forest projects, the pesticide exclusion, local ordinance consistency, and continued Forest Practice Act compliance for any timber operations. The window is only two years, so projects that are shovel-ready will benefit most.</p>
           </div>
         </div>
         <div class="note">
@@ -1576,6 +1576,19 @@ footer .colophon {
       ]
     },
     {
+      id: 'method', type: 'single',
+      when: p => any(p, 'activities', ['thin', 'commercial', 'fuelbreak', 'roadside', 'defspace', 'hazard', 'restoration', 'rxfire']),
+      q: 'How much ground disturbance will the work cause?',
+      sub: 'Pick the most disturbing method planned. Ground disturbance drives the erosion and cultural-resource questions behind Class 4.',
+      stack: true,
+      opts: [
+        { v: 'hand', l: 'Hand work only', d: 'Chainsaws and hand tools, hand piling, chipping from existing roads; no equipment off-road' },
+        { v: 'light', l: 'Equipment off-road, little soil disturbance', d: 'Mastication, tracked chippers, low-ground-pressure equipment, pile burning, hand-cut fire line' },
+        { v: 'heavy', l: 'Ground-disturbing equipment work', d: 'Skidding or ground-based yarding, machine piling, new skid trails or landings, dozer fire line, stump removal' },
+        { v: 'unknown', l: 'Not decided yet' }
+      ]
+    },
+    {
       id: 'community', type: 'multi',
       when: p => !onlyPlanning(p),
       q: 'Community setting',
@@ -1635,12 +1648,28 @@ footer .colophon {
       ]
     },
     {
+      id: 'serpready', type: 'multi',
+      when: p => any(p, 'activities', ['thin', 'rxfire', 'fuelbreak', 'herbicide', 'restoration']) && (p.purpose === 'designed' || p.purpose === 'reframe'),
+      q: 'Which restoration elements does the project already have?',
+      sub: 'Select all that apply. These are the elements CDFW’s SERP concurrences have turned on, plus what local practitioners say the process demands. A fuels project with none of them is not a SERP candidate yet.',
+      stack: true,
+      opts: [
+        { v: 'species', l: 'Named beneficiary species and habitats', d: 'The project description names the native fish, wildlife or plants and the habitat being restored' },
+        { v: 'prescriptions', l: 'Ecological prescriptions drive the treatment', d: 'Fire-regime or stand-structure targets, heterogeneity, retained snags and corridors — not only spacing or fuel-load targets' },
+        { v: 'maintenance', l: 'A long-term maintenance and monitoring plan', d: 'Who keeps the treated area maintained and monitors results after the grant ends' },
+        { v: 'surveys', l: 'Budget and time for biological surveys', d: 'CDFW may ask for surveys beyond what an exemption usually involves' },
+        { v: 'preconsult', l: 'CDFW pre-consultation under way', d: 'Early contact with CDFW’s Cutting the Green Tape staff' },
+        { v: 'none', l: 'None of these yet' }
+      ]
+    },
+    {
       id: 'plans', type: 'multi',
       q: 'Program context',
-      sub: 'Select all that apply. Plan identification opens SB 1370; an existing CEQA document may already cover you.',
+      sub: 'Select all that apply. Plan identification opens SB 1370; an existing CEQA document may already cover you. The Nevada County CWPP identifies projects by area, not by list: turn on the “Wildfire Risk Reduction Priority Areas” layer in the county’s <a href="https://nevcounty.maps.arcgis.com/apps/webappviewer/index.html?id=02303c71f45c4bd28b22615ae27c072d" target="_blank" rel="noopener">CWPP map</a> to see whether the site is inside one.',
       stack: true,
       opts: [
         { v: 'cwpp', l: 'Identified as a specific project in an adopted plan', d: 'CWPP, a plan adopted by a local agency, a utility wildfire mitigation plan, or a CAL FIRE plan — required for SB 1370' },
+        { v: 'cwpparea', l: 'Inside a High or Highest Priority area of the Nevada County CWPP', d: 'The CWPP maps Wildfire Risk Reduction Priority Areas instead of listing projects; projects inside them are considered identified by the plan' },
         { v: 'covered', l: 'Already inside an adopted CEQA document', d: 'An approved CalVTP PSA, a local or agency PEIR, or a prior MND / EIR whose scope includes this work' },
         { v: 'maintenance', l: 'Maintenance of a previously treated area', d: 'Re-treating an existing fuel break or a completed project footprint with no expansion' },
         { v: 'emergency', l: 'Covered by a current declared emergency', d: 'A Governor’s proclamation or local emergency that names this kind of work' },
@@ -1801,6 +1830,19 @@ footer .colophon {
       test: p => {
         const f = [];
         f.push(p.purpose === 'designed' ? ok('Designed and described as habitat restoration — wildfire-safety benefits are incidental (§21080.56(b))') : p.purpose === 'reframe' ? chk('CDFW concurred on 625 ac of foothill thinning, prescribed fire and invasive control near Nevada City framed this way (Sierra Foothill Forest Climate Resilience, concurrence 21080.56-2023-034-R2, Aug 2023) — but the redesign has to be real: ecological prescriptions, beneficiary species, monitoring, maintenance. Four later concurrences follow the same pattern — State Parks’ Lodge Road (54 ac, mechanical thinning to 24 in. DBH, 2024) and Wildwood Canyon (161 ac, 2025) wildfire-resilience projects, and two CAL FIRE-led beneficial-fire projects (1,173 ac on the Yurok Reservation, 2024; 6 ac at Parker Creek, 2026) — each naming beneficiary species, restoring a fire regime, and treating public safety as the incidental benefit. Pre-consult CDFW before relying on it') : p.purpose === 'no' ? no('Structure protection, defensible space or evacuation-route work makes wildfire safety the fundamental purpose — fails the “exclusively” test') : chk('Confirm the project can be designed and described as exclusively habitat restoration'));
+        // Restoration self-check (Dec 2026 retreat feedback): not every fuels project can be re-described as restoration.
+        if (p.purpose === 'designed' || p.purpose === 'reframe') {
+          const sr = Array.isArray(p.serpready) && p.serpready.length ? p.serpready : null;
+          if (!sr) f.push(chk('Check the project against the restoration elements CDFW looks for: named beneficiary species, ecological prescriptions, and a maintenance and monitoring plan'));
+          else if (sr.indexOf('none') !== -1) f.push(p.purpose === 'reframe' ? no('As described this is a fuels project — none of the restoration elements CDFW looks for are in place. Redesign it before testing SERP') : chk('None of the restoration elements are documented yet — name the beneficiary species, write ecological prescriptions, and add a maintenance and monitoring plan before approaching CDFW'));
+          else {
+            f.push(has(p, 'serpready', 'species') ? ok('Beneficiary species and habitats are named') : chk('Name the native species and habitats the project restores — the CDFW concurrences reviewed for this page all do'));
+            f.push(has(p, 'serpready', 'prescriptions') ? ok('Ecological prescriptions drive the treatment') : chk('Write the prescriptions around fire regime, stand structure and habitat features, not only fuel loading'));
+            f.push(has(p, 'serpready', 'maintenance') ? ok('Long-term maintenance and monitoring plan in place') : chk('Add a maintenance and monitoring plan — §21080.56(c) calls for procedures and ongoing management to protect the environment'));
+            f.push(has(p, 'serpready', 'surveys') ? ok('Budget and schedule allow for biological surveys') : chk('Local practitioners report CDFW may ask for biological surveys beyond the usual scope — confirm the budget and schedule can carry them'));
+            f.push(has(p, 'serpready', 'preconsult') ? ok('CDFW pre-consultation under way') : doc('Pre-consult CDFW’s Cutting the Green Tape staff before relying on SERP'));
+          }
+        }
         if (p.purpose !== 'no' && any(p, 'activities', ['defspace', 'roadside'])) f.push(chk('Defensible-space or roadside components must be written into the restoration design (Wildwood Canyon’s concurrence covered infrastructure-protection clearing that way) — or carved out and covered by SB 131'));
         f.push(ok('No acreage cap and no §15300.2 exceptions'));
         f.push(doc('Findings: long-term net benefit to climate resilience, biodiversity and sensitive-species recovery; ongoing environmental-protection procedures; no construction except habitat-related'));
@@ -1850,6 +1892,11 @@ footer .colophon {
         f.push(a === true ? ok('Small footprint') : acresLE(p, 300) ? chk('No acreage cap, but 50 – 300 ac invites challenge — document why overall impact stays minor') : p.acres ? no('At this scale a “minor alteration” finding is hard to defend — CalVTP or a standard document fits better') : chk('Scale matters — large footprints weaken the “minor” finding'));
         const w = withinFt(p, 100);
         f.push(w === true ? ok('Fits the §15304(i) fuel-management example (30 ft, or 100 ft where the fire agency requires it)') : doc('Beyond the §15304(i) 30 / 100-ft example — rely on the general minor-alteration language and the forestry carve-out, with RPF attestation (PRC §753)'));
+        // Ground disturbance (Dec 2026 retreat feedback): the method, not only the acreage, decides whether the alteration stays minor.
+        if (p.method === 'hand') f.push(ok('Hand work with no equipment off-road — little ground disturbance to weigh'));
+        else if (p.method === 'light') f.push(doc('Off-road equipment with little soil disturbance — record in the NOE how the method avoids soil and resource impacts (equipment exclusion zones, dry-season operation)'));
+        else if (p.method === 'heavy') f.push(chk('Ground-disturbing equipment work strains a “minor alteration” finding — show the method will not affect resources, and have the lead agency decide whether to require a cultural-resource survey or accept the risk of going without one'));
+        else if (p.method === 'unknown') f.push(chk('Treatment method not decided — how much ground is disturbed drives whether Class 4 holds'));
         // §15300.2 exceptions
         if (has(p, 'resources', 'listed')) f.push(no('§15300.2(a) location exception — mapped critical habitat or documented listed species make Class 4 unavailable unless the agency can show no impact'));
         if (has(p, 'resources', 'scenic')) f.push(no('§15300.2(d) — scenic resources in a designated state scenic highway'));
@@ -1926,7 +1973,10 @@ footer .colophon {
         const f = [];
         const y = startYear(p);
         f.push(y === null ? chk('Authorizations run Jan 1, 2027 – Jan 1, 2029') : y === 2026 ? chk('Process opens Jan 1, 2027 — useful for later phases or maintenance, not for work starting now') : y <= 2028 ? ok('Start date falls inside the Jan 1, 2027 – Jan 1, 2029 authorization window') : no('Authority to issue expedited authorizations ends Jan 1, 2029'));
-        f.push(has(p, 'plans', 'cwpp') ? ok('Identified in an adopted plan') : has(p, 'plans', 'nocontext') ? no('Must be required by law or identified in a utility WMP, CWPP, local-agency plan or CAL FIRE plan') : chk('Must be identified in an adopted plan — whether CWPP priority areas count is an open question; ask CAL FIRE / CNRA'));
+        f.push(has(p, 'plans', 'cwpp') ? ok('Identified in an adopted plan')
+          : has(p, 'plans', 'cwpparea') ? chk('Inside a High or Highest Priority area of the Nevada County CWPP, which the plan’s area-based approach treats as identified. The state review team has not said whether it accepts identification by priority area — confirm once the application process is posted')
+          : has(p, 'plans', 'nocontext') ? no('Must be required by law or identified in a utility WMP, CWPP, local-agency plan or CAL FIRE plan')
+          : chk('Must be identified in an adopted plan — in Nevada County, check whether the site is inside a High or Highest Priority area on the CWPP map'));
         if (has(p, 'activities', 'herbicide')) f.push(no('Projects that use pesticides are ineligible'));
         if (has(p, 'resources', 'listed')) f.push(chk('Ineligible if a CESA or Native Plant Protection Act take permit would be needed'));
         if (has(p, 'activities', 'rxfire') && has(p, 'resources', 'chaparral')) f.push(no('Prescribed fire is covered only in fire-deficit ecosystems — chaparral and coastal sage scrub are excluded'));
@@ -2149,7 +2199,7 @@ footer .colophon {
       state.answers[qid] = v;
     } else {
       const cur = Array.isArray(state.answers[qid]) ? state.answers[qid].slice() : [];
-      const exclusive = { community: ['remote'], resources: ['none', 'unsurveyed'], plans: ['nocontext'], timber: ['other'], activities: ['planning'] }[qid] || [];
+      const exclusive = { community: ['remote'], resources: ['none', 'unsurveyed'], plans: ['nocontext'], serpready: ['none'], timber: ['other'], activities: ['planning'] }[qid] || [];
       let next;
       if (cur.indexOf(v) !== -1) next = cur.filter(x => x !== v);
       else if (exclusive.indexOf(v) !== -1) next = [v];
