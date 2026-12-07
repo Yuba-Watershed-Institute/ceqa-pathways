@@ -108,7 +108,7 @@ AB 1699 entries rely on the page's existing Oct 2026 content (bill text on legin
 | **SERP** §21080.56 | purpose is structure protection / defensible space / evacuation corridor; fuels-driven project with none of the restoration elements in place; no non-habitat construction | fuels-driven project that could be redesigned around habitat (Sierra Foothill precedent); any restoration element missing (named species, ecological prescriptions, maintenance and monitoring plan, survey budget); defensible-space or roadside components; commercial sale; determinations before Jan 1, 2030 |
 | **Existing document** | — | §15162 no-new-impacts test |
 | **Class 33** §15333 | ≤5 ac; purpose is structure protection / defensible space / evacuation corridor; no hazardous materials | fuels-driven project that could be redesigned around habitat; listed species impact not significant |
-| **Class 4** §15304 | no new roads/major grading; >1,000 ac (judgment line, see open question 7); mapped critical habitat / listed species (§15300.2(a)); scenic highway; Cortese list | Rx fire only; herbicide; 50–1,000 ac; ground-disturbing equipment work or method undecided; cultural, riparian, steep slopes; records not checked |
+| **Class 4** §15304 | no new roads/major grading; >3,000 ac (judgment line, see open question 7); mapped critical habitat / listed species (§15300.2(a)); scenic highway; Cortese list | Rx fire only; herbicide; 50–3,000 ac; ground-disturbing equipment work or method undecided; cultural, riparian, steep slopes; records not checked |
 | **Class 1** §15301 | must be maintenance of an existing treatment; no herbicide (§15301(h)); no new roads; scenic / Cortese | cultural; listed species as unusual circumstance |
 | **Class 7/8** | regulatory agency lead; no road construction | "construction activities" exclusion |
 | **§15269 emergency** | a current declaration covers the work | near-term action, not a long-term project (§15269(c)) |
@@ -206,9 +206,10 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    the 100 that gave an acreage, 54 were 50 ac or less, 33 were between 50 and 300 ac, 8
    were between 300 and 1,000 ac and 5 exceeded 1,000 ac (largest about 2,300 ac; median
    43). Thirty-two include prescribed or cultural fire, 17 of them burn-only; 14 include
-   herbicide. The engine now scores 50–1,000 ac as *confirm* and only >1,000 ac as
-   *unlikely*. The 1,000-ac line has no legal basis and five filed notices sit above it,
-   so the subcommittee should say whether to keep it, raise it, or drop it. The "rarely
+   herbicide. The engine now scores 50–3,000 ac as *confirm* (worded more cautiously
+   in each band above 300 and above 1,000 ac) and only >3,000 ac as *unlikely*. The
+   3,000-ac line has no legal basis: it is the maintainer's judgment call, set above the
+   largest filed fuels notice in the count. The subcommittee may move or drop it. The "rarely
    the basis for broadcast burning" finding is replaced by one that says burning is filed
    under Class 4 and asks the user to confirm the burn stays minor. Question 6 is still
    open: 50–300 ac stays *confirm*, so only projects of 50 ac or less score *Likely*.

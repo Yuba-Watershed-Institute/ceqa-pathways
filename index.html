@@ -1894,11 +1894,12 @@ footer .colophon {
         if (has(p, 'activities', 'roads')) f.push(no('New permanent roads or major grading are outside Class 4'));
         if (has(p, 'activities', 'herbicide')) f.push(chk('Herbicide is not named in §15304. Some agencies do file Class 4 with herbicide (14 of 143 Class 4 fuels notices in a six-county count) — expect to explain why its use stays minor, or pair it with a separate analysis'));
         const a = acresLE(p, 50);
-        // Scale bands follow the Dec 2026 six-county CEQAnet count (docs/ceqanet-class4-sample.md): no legal cap; the 1,000-ac line is a judgment call.
+        // Scale bands follow the Dec 2026 six-county CEQAnet count (docs/ceqanet-class4-sample.md): no legal cap; the 3,000-ac line is a judgment call.
         f.push(a === true ? ok('Small footprint')
           : acresLE(p, 300) ? chk('No acreage cap. A third of filed Class 4 fuels notices fall between 50 and 300 ac (33 of 100 reporting acreage in a six-county count); the lead agency decides whether the overall impact stays minor — document why')
           : acresLE(p, 1000) ? chk('Over 300 ac is less common under Class 4 but is filed (13 of 100 notices reporting acreage in a six-county count). Expect to show why the alteration is still minor, or compare CalVTP')
-          : p.acres ? no('Over 1,000 ac is uncommon under Class 4: 5 of 100 notices reporting acreage in a six-county count, the largest about 2,300 ac. A “minor alteration” finding is harder to defend at this scale — compare CalVTP or a standard document')
+          : acresLE(p, 3000) ? chk('Over 1,000 ac is uncommon under Class 4 but is filed: 5 of 100 notices reporting acreage in a six-county count, the largest about 2,300 ac. A “minor alteration” finding is harder to defend at this scale — expect to justify it, or compare CalVTP')
+          : p.acres ? no('No Class 4 fuels notice in a six-county count exceeds about 2,300 ac — over 3,000 ac a “minor alteration” finding is hard to defend; CalVTP or a standard document fits better')
           : chk('Scale matters — large footprints weaken the “minor” finding'));
         const w = withinFt(p, 100);
         f.push(w === true ? ok('Fits the §15304(i) fuel-management example (30 ft, or 100 ft where the fire agency requires it)') : doc('Beyond the §15304(i) 30 / 100-ft example — rely on the general minor-alteration language and the forestry carve-out, with RPF attestation (PRC §753)'));
