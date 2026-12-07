@@ -183,9 +183,15 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    areas are considered identified by the plan. The county's CWPP map labels the two classes
    of its "Wildfire Risk Reduction Priority Areas" layer *High Priority* and *Highest
    Priority*, and the page uses those labels. The `plans` question now has an answer for
-   this. It scores SB 1370 as "confirm", not "met", because the state review team has not
-   said whether it accepts identification by priority area. Still to do: get the County's
-   reading in writing from OES, and revisit once the application process is posted.
+   this. It scores SB 1370 as "confirm", not "met", because PRC §4240(b)(1)(B) does not
+   define "identified" and, as of Dec 7, 2026, the state had published nothing on whether a
+   mapped priority area counts. Checked that day: the Task Force and CalEPA streamlining
+   pages, the Dec 2025 Environmental Protection Plan, Action Plan Key Action 3.14 and the
+   Board of Forestry's Nov 4, 2026 staff overview of SB 1370. This is a "nothing published"
+   finding; it does not rule out an answer given in a meeting. Also open: the statute says
+   community wildfire *preparedness* plan without defining it, and the county's is a
+   Community Wildfire *Protection* Plan. Still to do: get the County's reading in writing
+   from OES, and ask CAL FIRE / CNRA directly.
 4. **CalVTP in the LRA.** Treated as "possible" pending the Subsequent PEIR. Should it be
    "unlikely" until certification?
 5. **Headline ordering.** Statutory → categorical → SB 1370 → CalVTP → standard. Reasonable
