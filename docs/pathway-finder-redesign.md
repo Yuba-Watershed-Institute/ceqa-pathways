@@ -17,7 +17,7 @@ need a practitioner's eye before the page goes live.
 
 | Area | Before | After |
 |---|---|---|
-| § 01 questions | 5 yes/no | up to 14 single- or multi-choice questions with skip logic |
+| § 01 questions | 5 yes/no | up to 16 single- or multi-choice questions with skip logic |
 | Result | one of 6 general mechanisms | a headline pathway **plus** every relevant pathway ranked *Likely fit / Possible — confirm / Unlikely*, with the specific conditions met, unmet, still to confirm, and the follow-through steps |
 | Pathways scored | — | 16 CEQA pathways (federal-NEPA; SB 131 a–d; SERP; existing document; Class 33, 4, 1, 7/8; declared emergency; planning study; SB 1370; CalVTP; standard fallback) + 7 Forest Practice options (§1038 b/c/d/e/g, §1038.3, THP/NTMP/WFMP/PTEIR) |
 | Shelf life | — | sunset reminders keyed to the start-date answer |
@@ -51,13 +51,15 @@ need a practitioner's eye before the page goes live.
 | 5 | `acres` — 7 bands at the statutory thresholds (5 / 50 / 300 / 500 / 1,000 / 3,000) | not plan-only | Class 33 (≤5), SB 131(a) (≤50), §1038(e) (≤300), §1038(d)/§1038.3 (≤500), SB 1370 (<1,000), Class 4 scale judgment |
 | 6 | `structures` — distance bands 30 / 100 / 150 / 200 / 300 ft | not plan-only | Class 4 §15304(i), §1038(c), SB 131(c)(d), SB 1370 defensible space |
 | 7 | `dbh` — largest trees cut: <12″ / 12–30″ / >30″ | vegetation removal selected | SB 131(b)(d) 12″ limit; §1038.3 and §1038(e) 30″ limit |
-| 8 | `community` (multi) — evacuation route, ½ mi of 30+ DU subdivision, WUI, none | not plan-only | SB 131(a)(b); SB 1370 roadside |
-| 9 | `hazard` — FHSZ rating × SRA/LRA/FRA | not plan-only | SB 131(c) (High/VH); §1038.3 (Mod/High/VH); CalVTP (SRA now, LRA after the update) |
-| 10 | `resources` (multi) — listed species / critical habitat, riparian, chaparral/CSS, cultural, scenic highway, Cortese, steep slopes, not checked, none | not plan-only | §15300.2 exceptions; SB 131(a) habitat carve-out; SB 1370 take-permit bar; CalVTP writ; Class 33 conditions |
-| 11 | `purpose` — can it be designed and described as habitat restoration? | thinning, Rx fire, fuel break, herbicide or restoration selected | SERP "exclusively" test (purpose and design, not activity type); Class 33 |
-| 12 | `plans` (multi) — identified in an adopted plan, already covered by a CEQA document, maintenance of a prior treatment, declared emergency | always | SB 1370 plan requirement; existing-document path; Class 1; §15269 |
-| 13 | `timing` — start before 2027 / 2027 / 2028 / 2029+ | always | sunsets: SB 1370 window (Jan 1 2027 – Jan 1 2029), §4799.05(d) (Jan 1 2028), SERP (Jan 1 2030), §1038.3 (Jan 1 2031) |
-| 14 | `timber` (multi) — oak woodland, dead/dying, drought mortality, fire-killed, existing plan | commercial on non-federal land | which §1038 notice exemption |
+| 8 | `method` — ground disturbance: hand work only / off-road equipment with little soil disturbance / ground-disturbing equipment work / not decided | vegetation work or Rx fire selected | Class 4 (hand → met; light → document in the NOE; ground-disturbing or undecided → confirm) |
+| 9 | `community` (multi) — evacuation route, ½ mi of 30+ DU subdivision, WUI, none | not plan-only | SB 131(a)(b); SB 1370 roadside |
+| 10 | `hazard` — FHSZ rating × SRA/LRA/FRA | not plan-only | SB 131(c) (High/VH); §1038.3 (Mod/High/VH); CalVTP (SRA now, LRA after the update) |
+| 11 | `resources` (multi) — listed species / critical habitat, riparian, chaparral/CSS, cultural, scenic highway, Cortese, steep slopes, not checked, none | not plan-only | §15300.2 exceptions; SB 131(a) habitat carve-out; SB 1370 take-permit bar; CalVTP writ; Class 33 conditions |
+| 12 | `purpose` — can it be designed and described as habitat restoration? | thinning, Rx fire, fuel break, herbicide or restoration selected | SERP "exclusively" test (purpose and design, not activity type); Class 33 |
+| 13 | `serpready` (multi) — named beneficiary species, ecological prescriptions, maintenance and monitoring plan, survey budget, CDFW pre-consultation, none yet | `purpose` is "designed" or "could be redesigned" | SERP restoration self-check |
+| 14 | `plans` (multi) — identified in an adopted plan, inside a High or Highest Priority area of the Nevada County CWPP, already covered by a CEQA document, maintenance of a prior treatment, declared emergency | always | SB 1370 plan requirement; existing-document path; Class 1; §15269 |
+| 15 | `timing` — start before 2027 / 2027 / 2028 / 2029+ | always | sunsets: SB 1370 window (Jan 1 2027 – Jan 1 2029), §4799.05(d) (Jan 1 2028), SERP (Jan 1 2030), §1038.3 (Jan 1 2031) |
+| 16 | `timber` (multi) — oak woodland, dead/dying, drought mortality, fire-killed, existing plan | commercial on non-federal land | which §1038 notice exemption |
 
 Changing an earlier answer never discards later ones; questions that are no longer
 applicable are simply ignored by the rules.
@@ -103,15 +105,15 @@ AB 1699 entries rely on the page's existing Oct 2026 content (bill text on legin
 | **SB 131 (b)** | road is an identified evacuation route for 30+ DU; trees <12″ DBH | — |
 | **SB 131 (c)** | within 200 ft of a legal structure; High or Very High FHSZ | defensible-space framing |
 | **SB 131 (d)** | within 200 ft of structures; trees <12″ DBH | fuel-break framing |
-| **SERP** §21080.56 | purpose is structure protection / defensible space / evacuation corridor; no non-habitat construction | fuels-driven project that could be redesigned around habitat (Sierra Foothill precedent); defensible-space or roadside components; commercial sale; determinations before Jan 1, 2030 |
+| **SERP** §21080.56 | purpose is structure protection / defensible space / evacuation corridor; fuels-driven project with none of the restoration elements in place; no non-habitat construction | fuels-driven project that could be redesigned around habitat (Sierra Foothill precedent); any restoration element missing (named species, ecological prescriptions, maintenance and monitoring plan, survey budget); defensible-space or roadside components; commercial sale; determinations before Jan 1, 2030 |
 | **Existing document** | — | §15162 no-new-impacts test |
 | **Class 33** §15333 | ≤5 ac; purpose is structure protection / defensible space / evacuation corridor; no hazardous materials | fuels-driven project that could be redesigned around habitat; listed species impact not significant |
-| **Class 4** §15304 | no new roads/major grading; >300 ac; mapped critical habitat / listed species (§15300.2(a)); scenic highway; Cortese list | Rx fire only; herbicide; 50–300 ac; cultural, riparian, steep slopes; records not checked |
+| **Class 4** §15304 | no new roads/major grading; >300 ac; mapped critical habitat / listed species (§15300.2(a)); scenic highway; Cortese list | Rx fire only; herbicide; 50–300 ac; ground-disturbing equipment work or method undecided; cultural, riparian, steep slopes; records not checked |
 | **Class 1** §15301 | must be maintenance of an existing treatment; no herbicide (§15301(h)); no new roads; scenic / Cortese | cultural; listed species as unusual circumstance |
 | **Class 7/8** | regulatory agency lead; no road construction | "construction activities" exclusion |
 | **§15269 emergency** | a current declaration covers the work | near-term action, not a long-term project (§15269(c)) |
 | **§15262 planning** | — | — |
-| **SB 1370** §§4240–4243 | start inside Jan 1, 2027 – Jan 1, 2029; not "none" for plan identification; no pesticides; ≥1,000 ac forest; Rx fire in chaparral/CSS; defensible space >200 ft | plan identification unknown (CWPP priority areas?); CESA/NPPA take permit; fuel break ≤300 ft wide; roadside ≤100 ft; federal land |
+| **SB 1370** §§4240–4243 | start inside Jan 1, 2027 – Jan 1, 2029; not "none" for plan identification; no pesticides; ≥1,000 ac forest; Rx fire in chaparral/CSS; defensible space >200 ft | plan identification unknown; site inside a Nevada County CWPP High or Highest Priority area (state acceptance not yet confirmed); CESA/NPPA take permit; fuel break ≤300 ft wide; roadside ≤100 ft; federal land |
 | **CalVTP PEIR** | federal responsibility area | non-public proponent; LRA until the SPEIR is certified; commercial timber; new roads; chaparral/CSS (SPR CHAP-CSS-1) |
 | **§1038(c)** | >300 ft from structures | 150–300 ft under (c)(6) |
 | **§1038(b)** | — (scored only when the stand is mostly dead/dying/diseased <10 % of volume **and** the work is road- or structure-focused: roadside, defensible-space or hazard-tree work, an evacuation route, or within 300 ft of structures) | — |
@@ -168,8 +170,22 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    project that *could* be redesigned scores *Possible*; structure-protection, defensible-space
    and evacuation-route purposes score *Unlikely*. Is the "designed that way" bar described
    clearly enough for a grant writer to self-assess?
-3. **SB 1370 plan identification.** Whether a CWPP *priority area* "identifies" a project is
-   unresolved; the engine flags it as "confirm" rather than guessing.
+   **Dec 2026 update.** The retreat's answer was no: not every fuels project should be
+   re-described as restoration, and the tool needs gating criteria. A follow-up question
+   (`serpready`) now asks which restoration elements the project already has. Named species,
+   ecological prescriptions and a maintenance and monitoring plan come from the concurrence
+   pattern above; the survey-budget item is the reviewers' report that CDFW may ask for
+   biological surveys beyond the usual scope. A missing element scores "confirm"; a
+   fuels-driven project with none of them scores *Unlikely*; SERP reaches *Likely* only
+   when the project is designed as restoration and has all four.
+3. **SB 1370 plan identification.** The Nevada County CWPP identifies projects by area: at the
+   Dec 4, 2026 retreat the subcommittee confirmed that projects inside its mapped priority
+   areas are considered identified by the plan. The county's CWPP map labels the two classes
+   of its "Wildfire Risk Reduction Priority Areas" layer *High Priority* and *Highest
+   Priority*, and the page uses those labels. The `plans` question now has an answer for
+   this. It scores SB 1370 as "confirm", not "met", because the state review team has not
+   said whether it accepts identification by priority area. Still to do: get the County's
+   reading in writing from OES, and revisit once the application process is posted.
 4. **CalVTP in the LRA.** Treated as "possible" pending the Subsequent PEIR. Should it be
    "unlikely" until certification?
 5. **Headline ordering.** Statutory → categorical → SB 1370 → CalVTP → standard. Reasonable
@@ -180,6 +196,10 @@ and SB 1370, and the NOE / 35-day limitations reminder.
 7. **Class 4 scale cut-offs are judgment calls.** §15304 has no acreage cap. The engine marks
    50–300 ac as *confirm* and >300 ac as *unlikely* ("a minor-alteration finding is hard to
    defend at this scale"). Keep, loosen, or drop the 300-ac line?
+   **Dec 2026 update.** The retreat's view: scale is the lead agency's call and can exceed
+   300 ac (prescribed burning, for one); what matters is whether the method affects
+   resources. A ground-disturbance question (`method`) now feeds Class 4. The acreage
+   cut-offs are unchanged for now, pending a sample of Class 4 NOEs from CEQAnet.
 8. **Pre-existing, out of scope:** the site CSP (`next.config.js` `style-src` / `font-src`)
    does not allow `fonts.googleapis.com` / `fonts.gstatic.com`, so the page's Newsreader /
    IBM Plex fonts are blocked and it renders in fallback fonts. Either self-host the fonts

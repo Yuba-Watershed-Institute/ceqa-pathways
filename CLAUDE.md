@@ -28,7 +28,7 @@ Things in `index.html` that exist for the hosting setup, don't remove them:
 
 ## Three main parts
 
-1. **Pathway finder** — a project-profile questionnaire (who approves/funds the work, land ownership, NEPA status, planned activities, footprint, distance to structures, tree size, community setting, FHSZ, sensitive resources, restoration purpose, program context, start date, and stand details for commercial harvest). Questions reveal as they become relevant. The right-hand panel scores every pathway as *Likely fit* / *Possible — confirm* / *Unlikely*, lists the findings behind each score, and can copy a summary for a memo to file.
+1. **Pathway finder** — a project-profile questionnaire (who approves/funds the work, land ownership, NEPA status, planned activities, footprint, distance to structures, tree size, ground disturbance, community setting, FHSZ, sensitive resources, restoration purpose and SERP readiness, program context, start date, and stand details for commercial harvest). Questions reveal as they become relevant. The right-hand panel scores every pathway as *Likely fit* / *Possible — confirm* / *Unlikely*, lists the findings behind each score, and can copy a summary for a memo to file.
 2. **Exemption menu** — 8 pathway cards (eligibility, triggers, common uses, statute links).
 3. **Working notes** (locally framed practitioner guidance) + **Resources** (outbound links: PRC, CEQA Guidelines, 2025 bill text, CalVTP PEIR, CDFW SERP, FHSZ maps, CEQAnet).
 
