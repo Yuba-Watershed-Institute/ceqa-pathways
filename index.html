@@ -870,7 +870,7 @@ footer .colophon {
     <h1>CEQA decision pathways for <em>forest health &amp; fuels reduction</em> projects.</h1>
     <p class="hero-lede">A working map of the streamlined exemptions, programmatic tiers, and standard CEQA documents available to California forest projects — updated for SB&nbsp;131 (2025), the March&nbsp;2025 Emergency Proclamation framework and its 2026 statutory successor SB&nbsp;1370, and the state’s final Wildfire and Landscape Resilience Action Plan (November&nbsp;2026).</p>
     <dl class="hero-meta">
-      <div><dt>Pathway finder</dt><dd>Up to 16 profile questions</dd></div>
+      <div><dt>Pathway finder</dt><dd>Up to <span id="q-count">17</span> profile questions</dd></div>
       <div><dt>Exemption menu</dt><dd>8 cards · 20+ pathways scored</dd></div>
       <div><dt>Status</dt><dd>Current as of December 2026</dd></div>
       <div><dt>Prepared by</dt><dd>Permitting &amp; Env. Compliance Subcommittee, Nevada County QWSG</dd></div>
@@ -1697,6 +1697,7 @@ footer .colophon {
       opts: [
         { v: 'oak', l: 'Conifer-encroached black oak / Oregon white oak woodland', d: '≥ 35 ft² per acre of living oak basal area; harvest is conifer release' },
         { v: 'deaddying', l: 'Dead, dying or diseased trees only', d: 'Trees that meet the 14 CCR §895.1 definitions, or fuelwood and split products. No live-tree thinning' },
+        { v: 'slash', l: 'Slash and woody debris removal only', d: 'Removing existing slash or down woody material, for biomass or otherwise, with no trees cut' },
         { v: 'drought', l: 'Drought or beetle mortality on substantially damaged timberland', d: 'RPF-certified mortality salvage' },
         { v: 'firekilled', l: 'Fire-killed trees within 300 ft of structures', d: 'Wildfire within the last three years, or under a current proclamation' },
         { v: 'plan', l: 'An approved THP, NTMP or WFMP already covers it' },
@@ -2045,17 +2046,26 @@ footer .colophon {
     },
     {
       id: 'fpa-b', kind: 'forest', tag: 'programmatic', card: '#ex-8',
-      name: 'FPR §1038(b) — dead, dying or diseased', cite: '14 CCR §1038(b)',
+      name: 'FPR §1038(b) — dead, dying or diseased trees; slash and debris', cite: '14 CCR §1038(b)',
       // Screened on the rule's own tests: what is cut (dead, dying or diseased trees, fuelwood,
       // split products) and how much (under 10 % of average volume per acre). No location limit.
-      gate: p => fpaApplies(p) && has(p, 'timber', 'deaddying'),
+      // A third prong, removing slash and woody debris outside a WLPZ, is screened on location only (Dec 8, 2026 reviewer feedback).
+      gate: p => fpaApplies(p) && any(p, 'timber', ['deaddying', 'slash']),
       test: p => {
-        const f = [ok('Harvest limited to dead, dying or diseased trees (14 CCR §895.1 definitions), fuelwood or split products')];
-        f.push(p.ddvolume === 'yes' ? ok('Under 10 % of the stand’s average volume per acre, per an RPF estimate')
-          : p.ddvolume === 'no' ? no('10 % or more of average volume per acre, over the §1038(b) limit')
-          : chk('Have an RPF confirm the harvest is under 10 % of average volume per acre. It is a volume limit, not acreage or tree count'));
+        const f = [];
+        if (has(p, 'timber', 'deaddying')) {
+          f.push(ok('Harvest limited to dead, dying or diseased trees (14 CCR §895.1 definitions), fuelwood or split products'));
+          f.push(p.ddvolume === 'yes' ? ok('Under 10 % of the stand’s average volume per acre, per an RPF estimate')
+            : p.ddvolume === 'no' ? (has(p, 'timber', 'slash') ? chk('10 % or more of average volume per acre, over the §1038(b) limit for the dead-tree harvest. Only the slash and debris removal could still go under §1038(b)') : no('10 % or more of average volume per acre, over the §1038(b) limit'))
+            : chk('Have an RPF confirm the harvest is under 10 % of average volume per acre. It is a volume limit, not acreage or tree count'));
+        }
+        if (has(p, 'timber', 'slash')) {
+          f.push(ok('Removal of slash and woody debris, which §1038(b) covers with no volume limit'));
+          f.push(has(p, 'resources', 'riparian') ? chk('Slash and debris removal qualifies only outside a Watercourse and Lake Protection Zone (WLPZ). Have an RPF map the WLPZ and keep the removal out of it')
+            : doc('Keep slash and debris removal outside any Watercourse and Lake Protection Zone (WLPZ)'));
+        }
         if (any(p, 'activities', ['thin', 'fuelbreak'])) f.push(chk('§1038(b) does not cover live-tree thinning or general fuel reduction. For that work, start with the §1038.3 Forest Resilience Exemption'));
-        f.push(doc('Removing slash and woody debris outside a WLPZ also qualifies; the notice is good for one year'));
+        f.push(doc(has(p, 'timber', 'slash') ? 'The notice is good for one year' : 'Removing slash and woody debris outside a WLPZ also qualifies; the notice is good for one year'));
         return f;
       }
     },
@@ -2120,7 +2130,7 @@ footer .colophon {
 
   // Headline preference when several pathways tie on fit.
   // Forest Practice tie order: the Forest Resilience Exemption leads, as subcommittee foresters advised (Dec 2026).
-  // A dead-tree-only harvest with no thinning or fuel work puts §1038(b) first instead.
+  // A dead-tree-only or slash-only harvest with no thinning or fuel work puts §1038(b) first instead.
   const FOREST_ORDER = ['fpa-fre', 'fpa-e', 'fpa-c', 'fpa-g', 'fpa-d', 'fpa-b', 'fpa-plan'];
   const SALVAGE_ORDER = ['fpa-b', 'fpa-fre', 'fpa-e', 'fpa-c', 'fpa-g', 'fpa-d', 'fpa-plan'];
   const HEADLINE_ORDER = ['nepa', 'sb131c', 'sb131d', 'sb131b', 'sb131a', 'serp', 'existing', 'class33', 'class4', 'class1', 'class78', 'emergency', 'planning', 'sb1370', 'calvtp', 'standard'];
@@ -2146,7 +2156,7 @@ footer .colophon {
     });
     const ceqaRows = rows.filter(r => r.relevant && r.pw.kind !== 'forest' && r.pw.id !== 'standard');
     const forestRows = rows.filter(r => r.relevant && r.pw.kind === 'forest');
-    const salvageOnly = has(p, 'timber', 'deaddying') && !any(p, 'activities', ['thin', 'fuelbreak', 'defspace', 'roadside']);
+    const salvageOnly = any(p, 'timber', ['deaddying', 'slash']) && !any(p, 'activities', ['thin', 'fuelbreak', 'defspace', 'roadside']);
     const order = id => (id.indexOf('fpa-') === 0 ? (salvageOnly ? SALVAGE_ORDER : FOREST_ORDER) : HEADLINE_ORDER).indexOf(id);
     const sortRows = list => list.slice().sort((a, b) => (FIT_RANK[a.fit] - FIT_RANK[b.fit]) || (order(a.pw.id) - order(b.pw.id)));
     return { ceqa, ceqaRows: sortRows(ceqaRows), forestRows: sortRows(forestRows), hidden: rows.filter(r => !r.relevant) };
@@ -2367,6 +2377,8 @@ footer .colophon {
 
   function reset () { state.answers = {}; state.confirmed = {}; render(); }
   function render () { renderFlow(); renderResult(); }
+  const qCount = document.getElementById('q-count');
+  if (qCount) qCount.textContent = QUESTIONS.length; // keep the hero count in step with QUESTIONS
 
   render();
 })();
