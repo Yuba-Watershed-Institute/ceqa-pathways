@@ -113,7 +113,7 @@ AB 1699 entries rely on the page's existing Oct 2026 content (bill text on legin
 | **Class 7/8** | regulatory agency lead; no road construction | "construction activities" exclusion |
 | **§15269 emergency** | a current declaration covers the work | near-term action, not a long-term project (§15269(c)) |
 | **§15262 planning** | — | — |
-| **SB 1370** §§4240–4243 | start inside Jan 1, 2027 – Jan 1, 2029; not "none" for plan identification; no pesticides; ≥1,000 ac forest; Rx fire in chaparral/CSS; defensible space >200 ft | plan identification unknown; site inside a Nevada County CWPP High or Highest Priority area (state acceptance not yet confirmed); CESA/NPPA take permit; fuel break ≤300 ft wide; roadside ≤100 ft; federal land |
+| **SB 1370** §§4240–4243 | start inside Jan 1, 2027 – Jan 1, 2029; not "none" for plan identification; no pesticides; ≥1,000 ac forest; Rx fire in chaparral/CSS; defensible space >200 ft | plan identification unknown; site inside a Nevada County CWPP High or Highest Priority area (supported by CAL FIRE's CWPP Guide; not yet confirmed for SB 1370; strongest when the work is an action in the CWPP's action plans); CESA/NPPA take permit; fuel break ≤300 ft wide; roadside ≤100 ft; federal land |
 | **CalVTP PEIR** | federal responsibility area | non-public proponent; LRA until the SPEIR is certified; commercial timber; new roads; chaparral/CSS (SPR CHAP-CSS-1) |
 | **§1038(c)** | >300 ft from structures | 150–300 ft under (c)(6) |
 | **§1038(b)** | — (scored only when the stand is mostly dead/dying/diseased <10 % of volume **and** the work is road- or structure-focused: roadside, defensible-space or hazard-tree work, an evacuation route, or within 300 ft of structures) | — |
@@ -183,15 +183,22 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    areas are considered identified by the plan. The county's CWPP map labels the two classes
    of its "Wildfire Risk Reduction Priority Areas" layer *High Priority* and *Highest
    Priority*, and the page uses those labels. The `plans` question now has an answer for
-   this. It scores SB 1370 as "confirm", not "met", because PRC §4240(b)(1)(B) does not
-   define "identified" and, as of Dec 7, 2026, the state had published nothing on whether a
-   mapped priority area counts. Checked that day: the Task Force and CalEPA streamlining
-   pages, the Dec 2025 Environmental Protection Plan, Action Plan Key Action 3.14 and the
-   Board of Forestry's Nov 4, 2026 staff overview of SB 1370. This is a "nothing published"
-   finding; it does not rule out an answer given in a meeting. Also open: the statute says
-   community wildfire *preparedness* plan without defining it, and the county's is a
-   Community Wildfire *Protection* Plan. Still to do: get the County's reading in writing
-   from OES, and ask CAL FIRE / CNRA directly.
+   this. CAL FIRE's CWPP Guide (2024, part of the California CWPP Toolkit) supports the
+   area-based reading: a CWPP "must identify and prioritize areas for hazardous fuel
+   reduction treatments", it must carry an action plan with specific fuel-reduction
+   actions, and a valid plan needs CAL FIRE's signed approval. County OES staff gave the
+   same reading in writing on Dec 7, 2026, as their understanding and not as a formal
+   County position: a project counts when it is inside a prioritized area and carries out
+   an action named in the CWPP's action plans. The finder answer and finding now carry that
+   second condition. It still scores SB 1370 as "confirm", not "met", for two reasons. The
+   guide says what a CWPP must contain; as of Dec 7, 2026 nothing published says the SB 1370
+   reviewers will read "identified" in PRC §4240(b)(1)(B) the same way (checked that day:
+   the Task Force and CalEPA streamlining pages, the Dec 2025 Environmental Protection
+   Plan, Action Plan Key Action 3.14 and the Board of Forestry's Nov 4, 2026 staff
+   overview of SB 1370). And the statute says community wildfire *preparedness* plan
+   without defining it, while the county's is a Community Wildfire *Protection* Plan.
+   Still to do: ask CAL FIRE / CNRA directly, then decide with the subcommittee whether
+   this should score "met".
 4. **CalVTP in the LRA.** Treated as "possible" pending the Subsequent PEIR. Should it be
    "unlikely" until certification?
 5. **Headline ordering.** Statutory → categorical → SB 1370 → CalVTP → standard. Reasonable
