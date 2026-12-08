@@ -8,7 +8,7 @@ reviewed by the subcommittee before it goes live.
 ## Ways to help
 
 **Report an error or suggest a change (no coding needed).**
-- With a GitHub account: [open an issue](https://github.com/cwfriedel/ceqa-pathways/issues/new/choose).
+- With a GitHub account: [open an issue](https://github.com/Yuba-Watershed-Institute/ceqa-pathways/issues/new/choose).
   Pick "Correction" for something wrong or out of date, or "Suggestion" for anything else.
 - Without one: use the "Suggest a change" link in the page footer, or raise it with the
   subcommittee through the QWSG.

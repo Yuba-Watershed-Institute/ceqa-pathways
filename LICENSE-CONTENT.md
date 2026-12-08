@@ -15,7 +15,7 @@ made changes. A suggested credit line:
 
 > Adapted from *CEQA Decision Pathways*, Permitting & Environmental Compliance
 > Subcommittee, Nevada County Quarterly Wildfire Stakeholders Group
-> (https://github.com/cwfriedel/ceqa-pathways), CC BY 4.0.
+> (https://github.com/Yuba-Watershed-Institute/ceqa-pathways), CC BY 4.0.
 
 **This material is a working summary, not legal advice.** The license grants reuse
 rights; it does not make the content suitable for any particular project. Verify the

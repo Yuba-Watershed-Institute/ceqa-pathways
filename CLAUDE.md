@@ -7,7 +7,7 @@ A single-page web reference, **"CEQA Decision Pathways,"** mapping every availab
 **Work in progress — updated periodically.** Framed as a working summary, **not legal advice**.
 
 - **Live site:** https://ceqa-pathways.vercel.app (Vercel project `ceqa-pathways`), proxied by the YWI website at `https://www.yubawatershedinstitute.org/ceqa-pathways/index.html` and embedded at `/resources/ceqa-decision-pathways`
-- **GitHub:** cwfriedel/ceqa-pathways (**public**, and the **source of truth**). The YWI site repo (`cwfriedel/ywi-nextjs`, private) holds no copy; its `next.config.js` rewrites `/ceqa-pathways/*` to this deployment. Edit here, never there.
+- **GitHub:** Yuba-Watershed-Institute/ceqa-pathways (**public**, and the **source of truth**). The YWI site repo (`cwfriedel/ywi-nextjs`, private) holds no copy; its `next.config.js` rewrites `/ceqa-pathways/*` to this deployment. Edit here, never there.
 - **Current as of:** October 2026 — updated through the 2025–26 legislative session (SB 131, March 2025 Emergency Proclamation and its successor SB 1370, AB 1699, AB 442)
 
 This subcommittee deliverable feeds the larger QWSG effort. For full collaborative context (people, governance, portfolio process, related work), see the QWSG project memory in the Yuba Watershed Institute shared drive (`collaborations/QWSG/CLAUDE.md`).

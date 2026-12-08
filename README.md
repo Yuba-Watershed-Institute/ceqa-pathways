@@ -48,7 +48,7 @@ The site is one self-contained HTML file plus self-hosted fonts (Newsreader, IBM
 ## Running locally
 
 ```bash
-git clone https://github.com/cwfriedel/ceqa-pathways.git
+git clone https://github.com/Yuba-Watershed-Institute/ceqa-pathways.git
 cd ceqa-pathways
 # open the file in your browser — no server required
 open index.html        # macOS
@@ -100,7 +100,7 @@ Preview by opening `index.html` in a browser. Changes go live when a pull reques
 ## Contributing
 
 Corrections and suggestions from QWSG members, partner agencies, and the public are welcome:
-[open an issue](https://github.com/cwfriedel/ceqa-pathways/issues/new/choose), or propose an edit
+[open an issue](https://github.com/Yuba-Watershed-Institute/ceqa-pathways/issues/new/choose), or propose an edit
 in a pull request. Every content change is reviewed by the Permitting & Environmental Compliance
 Subcommittee before it is merged. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the details.
 
