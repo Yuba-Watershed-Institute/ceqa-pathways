@@ -870,7 +870,7 @@ footer .colophon {
     <h1>CEQA decision pathways for <em>forest health &amp; fuels reduction</em> projects.</h1>
     <p class="hero-lede">A working map of the streamlined exemptions, programmatic tiers, and standard CEQA documents available to California forest projects — updated for SB&nbsp;131 (2025), the March&nbsp;2025 Emergency Proclamation framework and its 2026 statutory successor SB&nbsp;1370, and the state’s final Wildfire and Landscape Resilience Action Plan (November&nbsp;2026).</p>
     <dl class="hero-meta">
-      <div><dt>Pathway finder</dt><dd>Up to 16 profile questions</dd></div>
+      <div><dt>Pathway finder</dt><dd>Up to <span id="q-count">17</span> profile questions</dd></div>
       <div><dt>Exemption menu</dt><dd>8 cards · 20+ pathways scored</dd></div>
       <div><dt>Status</dt><dd>Current as of December 2026</dd></div>
       <div><dt>Prepared by</dt><dd>Permitting &amp; Env. Compliance Subcommittee, Nevada County QWSG</dd></div>
@@ -1168,6 +1168,7 @@ footer .colophon {
         <p><strong>Cumulative impact.</strong> Individually minor treatments may fail collectively when one of several planned phases on the same landscape.</p>
         <p><strong>Scenic, historical, hazardous.</strong> Damage to state-designated scenic-highway views, listed historical resources, or Cortese-list sites also disqualifies.</p>
         <p><strong>Scale.</strong> No hard acreage cap; scale is the lead agency’s call. In a count of fuels and forest notices filed on CEQAnet for six Sierra counties from 2022 through 2026, 143 of 205 projects cited Class 4. Of the 100 that gave an acreage, 54 were 50&nbsp;ac or less, 33 were between 50 and 300&nbsp;ac, eight were between 300 and 1,000&nbsp;ac, and five exceeded 1,000&nbsp;ac (the largest about 2,300&nbsp;ac). The larger the footprint, the more the NOE has to show why the overall impact stays minor. The finder follows the scale the subcommittee’s foresters suggested: under 300&nbsp;ac a likely fit, 300 to 1,000&nbsp;ac possible, 1,000 to 3,000&nbsp;ac less likely, over 3,000&nbsp;ac unlikely. Practitioners use Class 4 for non-commercial work, where no forest products are sold, bartered or traded. A filed notice shows what an agency was willing to sign, not that it would survive a challenge.</p>
+        <p><strong>Backup on file.</strong> Lead agencies apply Class 4 with different levels of caution. A good baseline is to follow CAL&nbsp;FIRE’s own procedure: run the cultural-resource process and a CNDDB check, and record the justification in an Environmental Review Report for Exempt Projects (ERRF) kept at the agency’s office. Truckee Fire works this way. The ERRF is not posted on CEQAnet, which is why so few filed notices mention surveys.</p>
       </div>
       <div class="ex-foot">
         <span>Most common basis for hand-crew fuel-reduction NOEs</span>
@@ -1494,6 +1495,18 @@ footer .colophon {
         { v: 'regulatory', l: 'A regulatory agency acting under its own authority', d: 'CDFW, a Regional Water Board, an air district, the Coastal Commission — uncommon for fuels work' },
         { v: 'none', l: 'No public money and no discretionary approval', d: 'Private landowner, land trust, HOA or tribe using private funds and only ministerial permits' },
         { v: 'unsure', l: 'Not sure yet', d: 'Treat it as a CEQA project until the funding and approvals are pinned down' }
+      ]
+    },
+    {
+      id: 'leadagency', type: 'single',
+      when: p => !!p.trigger && p.trigger !== 'none',
+      q: 'Has a lead agency agreed to take on the CEQA review?',
+      sub: 'An exemption only works if a public agency makes the finding and files the Notice of Exemption. A funder is not always willing or staffed to do that for a partner’s project.',
+      stack: true,
+      opts: [
+        { v: 'committed', l: 'Yes — an agency will act as lead and file the NOE', d: 'Your own agency, or a partner agency that has agreed to it' },
+        { v: 'funderonly', l: 'An agency funds it, but has not agreed to be lead', d: 'Grant funding alone does not mean the agency will make the CEQA finding' },
+        { v: 'none', l: 'No lead agency identified yet' }
       ]
     },
     {
@@ -1889,6 +1902,10 @@ footer .colophon {
       gate: p => any(p, 'activities', ['thin', 'defspace', 'roadside', 'fuelbreak', 'hazard', 'restoration', 'rxfire', 'herbicide']),
       test: p => {
         const f = [];
+        // Lead agency (Dec 8, 2026 reviewer feedback): Class 4 rests on an agency willing to make the finding and file the NOE.
+        if (p.leadagency === 'committed') f.push(ok('A lead agency has agreed to make the exemption finding and file the NOE'));
+        else if (p.leadagency === 'funderonly') f.push(chk('A funder is not automatically the lead agency. Confirm an agency will make the Class 4 finding and file the NOE; some are unwilling or not staffed to do it for a partner’s project'));
+        else if (p.leadagency === 'none') f.push(chk('No lead agency yet. Class 4 is hard to use without an agency already willing to make the finding and file the NOE, so line one up first'));
         if (any(p, 'activities', ['thin', 'defspace', 'roadside', 'fuelbreak', 'hazard', 'restoration'])) f.push(ok('Minor alteration of vegetation — thinning, brushing, fuel-break maintenance'));
         if (has(p, 'activities', 'rxfire') && !any(p, 'activities', ['thin', 'defspace', 'roadside', 'fuelbreak', 'hazard'])) f.push(chk('Prescribed and cultural burning is filed under Class 4 in practice — 32 of 143 Class 4 fuels notices in a six-county count include it and 17 are burn-only. Confirm the burn stays a minor alteration: low intensity, control lines on existing roads or hand-cut line. SB 131(a), the CalVTP PEIR or a CAL FIRE VMP agreement may fit better'));
         if (has(p, 'activities', 'roads')) f.push(no('New permanent roads or major grading are outside Class 4'));
@@ -2359,6 +2376,8 @@ footer .colophon {
 
   function reset () { state.answers = {}; state.confirmed = {}; render(); }
   function render () { renderFlow(); renderResult(); }
+  const qCount = document.getElementById('q-count');
+  if (qCount) qCount.textContent = QUESTIONS.length; // keep the hero count in step with QUESTIONS
 
   render();
 })();

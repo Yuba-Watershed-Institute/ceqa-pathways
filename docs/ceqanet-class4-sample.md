@@ -91,6 +91,10 @@ used Class 4, some of them very large (reforestation of about 9,200 ac; recovery
 - **Categories are one reader's judgment** from titles and summaries, not from the full notice.
 - **Method and survey figures are floors.** They come from short summary fields; 41 Class 4
   notices name no method at all, and a notice that names no survey may still have had one.
+  Some lead agencies keep the review behind the notice off CEQAnet: Truckee Fire, following
+  CAL FIRE's procedure, runs cultural-resource and CNDDB checks and records them in an
+  Environmental Review Report for Exempt Projects (ERRF) kept at the district office
+  (Dillon Sheedy, RPF, Dec 8, 2026).
 - **Acreage is what the notice states.** It may be a project area, not the area treated, and
   30% of Class 4 notices give none.
 - **A filed notice is not a tested one.** It shows what an agency was willing to sign, not that
