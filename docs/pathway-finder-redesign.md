@@ -108,12 +108,12 @@ AB 1699 entries rely on the page's existing Oct 2026 content (bill text on legin
 | **SERP** §21080.56 | purpose is structure protection / defensible space / evacuation corridor; fuels-driven project with none of the restoration elements in place; no non-habitat construction | fuels-driven project that could be redesigned around habitat (Sierra Foothill precedent); any restoration element missing (named species, ecological prescriptions, maintenance and monitoring plan, survey budget); defensible-space or roadside components; commercial sale; determinations before Jan 1, 2030 |
 | **Existing document** | — | §15162 no-new-impacts test |
 | **Class 33** §15333 | ≤5 ac; purpose is structure protection / defensible space / evacuation corridor; no hazardous materials | fuels-driven project that could be redesigned around habitat; listed species impact not significant |
-| **Class 4** §15304 | no new roads/major grading; >300 ac; mapped critical habitat / listed species (§15300.2(a)); scenic highway; Cortese list | Rx fire only; herbicide; 50–300 ac; ground-disturbing equipment work or method undecided; cultural, riparian, steep slopes; records not checked |
+| **Class 4** §15304 | no new roads/major grading; >3,000 ac (judgment line, see open question 7); mapped critical habitat / listed species (§15300.2(a)); scenic highway; Cortese list | Rx fire only; herbicide; 300–3,000 ac (300–1,000 worded "possible", 1,000–3,000 "less likely"); commercial component; no lead agency yet, or a funder that has not agreed to be lead (`leadagency`); ground-disturbing equipment work or method undecided; cultural, riparian, steep slopes; records not checked |
 | **Class 1** §15301 | must be maintenance of an existing treatment; no herbicide (§15301(h)); no new roads; scenic / Cortese | cultural; listed species as unusual circumstance |
 | **Class 7/8** | regulatory agency lead; no road construction | "construction activities" exclusion |
 | **§15269 emergency** | a current declaration covers the work | near-term action, not a long-term project (§15269(c)) |
 | **§15262 planning** | — | — |
-| **SB 1370** §§4240–4243 | start inside Jan 1, 2027 – Jan 1, 2029; not "none" for plan identification; no pesticides; ≥1,000 ac forest; Rx fire in chaparral/CSS; defensible space >200 ft | plan identification unknown; site inside a Nevada County CWPP High or Highest Priority area (state acceptance not yet confirmed); CESA/NPPA take permit; fuel break ≤300 ft wide; roadside ≤100 ft; federal land |
+| **SB 1370** §§4240–4243 | start inside Jan 1, 2027 – Jan 1, 2029; not "none" for plan identification; no pesticides; ≥1,000 ac forest; Rx fire in chaparral/CSS; defensible space >200 ft | plan identification unknown; site inside a Nevada County CWPP High or Highest Priority area (supported by CAL FIRE's CWPP Guide; not yet confirmed for SB 1370; strongest when the work is an action in the CWPP's action plans); CESA/NPPA take permit; fuel break ≤300 ft wide; roadside ≤100 ft; federal land |
 | **CalVTP PEIR** | federal responsibility area | non-public proponent; LRA until the SPEIR is certified; commercial timber; new roads; chaparral/CSS (SPR CHAP-CSS-1) |
 | **§1038(c)** | >300 ft from structures | 150–300 ft under (c)(6) |
 | **§1038(b)** | — (scored only when the stand is mostly dead/dying/diseased <10 % of volume **and** the work is road- or structure-focused: roadside, defensible-space or hazard-tree work, an evacuation route, or within 300 ft of structures) | — |
@@ -183,9 +183,21 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    areas are considered identified by the plan. The county's CWPP map labels the two classes
    of its "Wildfire Risk Reduction Priority Areas" layer *High Priority* and *Highest
    Priority*, and the page uses those labels. The `plans` question now has an answer for
-   this. It scores SB 1370 as "confirm", not "met", because the state review team has not
-   said whether it accepts identification by priority area. Still to do: get the County's
-   reading in writing from OES, and revisit once the application process is posted.
+   this. CAL FIRE's CWPP Guide (2024, part of the California CWPP Toolkit) supports the
+   area-based reading: a CWPP "must identify and prioritize areas for hazardous fuel
+   reduction treatments", it must carry an action plan with specific fuel-reduction
+   actions, and a valid plan needs CAL FIRE's signed approval. On that reading a project
+   counts when it is inside a prioritized area and carries out an action named in the
+   CWPP's action plans; the finder answer and finding carry both conditions. It still
+   scores SB 1370 as "confirm", not "met", for two reasons. The
+   guide says what a CWPP must contain; as of Dec 7, 2026 nothing published says the SB 1370
+   reviewers will read "identified" in PRC §4240(b)(1)(B) the same way (checked that day:
+   the Task Force and CalEPA streamlining pages, the Dec 2025 Environmental Protection
+   Plan, Action Plan Key Action 3.14 and the Board of Forestry's Nov 4, 2026 staff
+   overview of SB 1370). And the statute says community wildfire *preparedness* plan
+   without defining it, while the county's is a Community Wildfire *Protection* Plan.
+   Still to do: ask CAL FIRE / CNRA directly, then decide with the subcommittee whether
+   this should score "met".
 4. **CalVTP in the LRA.** Treated as "possible" pending the Subsequent PEIR. Should it be
    "unlikely" until certification?
 5. **Headline ordering.** Statutory → categorical → SB 1370 → CalVTP → standard. Reasonable
@@ -200,6 +212,29 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    300 ac (prescribed burning, for one); what matters is whether the method affects
    resources. A ground-disturbance question (`method`) now feeds Class 4. The acreage
    cut-offs are unchanged for now, pending a sample of Class 4 NOEs from CEQAnet.
+   **Dec 2026 update 2: the count is in** (`docs/ceqanet-class4-sample.md`). In CEQAnet
+   notices of exemption for Nevada, Placer, Sierra, Yuba, El Dorado and Plumas counties,
+   Jan 2022 to Dec 2026, 143 of 205 fuels and forest treatment projects cited Class 4. Of
+   the 100 that gave an acreage, 54 were 50 ac or less, 33 were between 50 and 300 ac, 8
+   were between 300 and 1,000 ac and 5 exceeded 1,000 ac (largest about 2,300 ac; median
+   43). Thirty-two include prescribed or cultural fire, 17 of them burn-only; 14 include
+   herbicide. The engine now scores 50–3,000 ac as *confirm* (worded more cautiously
+   in each band above 300 and above 1,000 ac) and only >3,000 ac as *unlikely*. The
+   3,000-ac line has no legal basis: it is the maintainer's judgment call, set above the
+   largest filed fuels notice in the count. The subcommittee may move or drop it. The "rarely
+   the basis for broadcast burning" finding is replaced by one that says burning is filed
+   under Class 4 and asks the user to confirm the burn stays minor. Question 6 is still
+   open: 50–300 ac stays *confirm*, so only projects of 50 ac or less score *Likely*.
+   **Dec 8, 2026: settled by the subcommittee foresters.** Dillon Sheedy (RPF, Truckee
+   Fire) proposed, and Katherine Benedict (RPF) agreed, a four-tier scale: under 300 ac
+   *Likely*, 300–1,000 ac *Possible*, 1,000–3,000 ac *less likely*, over 3,000 ac *Unlikely*.
+   The engine now scores 50–300 ac as `ok` (so a clean small or mid-size project can reach
+   *Likely*, which also answers question 6), keeps 300–3,000 ac as *confirm*, and words the
+   1,000–3,000 band "Less likely". The finder still has three fit tiers, so "less likely"
+   is a wording inside *Possible*, not its own tier. Both foresters also said Class 4 is
+   used only for non-commercial work (no products sold, bartered or traded). §15304's text
+   does not say so, so a commercial component now adds a *confirm* finding rather than an
+   *Unlikely*.
 8. **Pre-existing, out of scope:** the site CSP (`next.config.js` `style-src` / `font-src`)
    does not allow `fonts.googleapis.com` / `fonts.gstatic.com`, so the page's Newsreader /
    IBM Plex fonts are blocked and it renders in fallback fonts. Either self-host the fonts
