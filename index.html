@@ -870,7 +870,7 @@ footer .colophon {
     <h1>CEQA decision pathways for <em>forest health &amp; fuels reduction</em> projects.</h1>
     <p class="hero-lede">A working map of the streamlined exemptions, programmatic tiers, and standard CEQA documents available to California forest projects — updated for SB&nbsp;131 (2025), the March&nbsp;2025 Emergency Proclamation framework and its 2026 statutory successor SB&nbsp;1370, and the state’s final Wildfire and Landscape Resilience Action Plan (November&nbsp;2026).</p>
     <dl class="hero-meta">
-      <div><dt>Pathway finder</dt><dd>Up to 16 profile questions</dd></div>
+      <div><dt>Pathway finder</dt><dd>Up to <span id="q-count">17</span> profile questions</dd></div>
       <div><dt>Exemption menu</dt><dd>8 cards · 20+ pathways scored</dd></div>
       <div><dt>Status</dt><dd>Current as of December 2026</dd></div>
       <div><dt>Prepared by</dt><dd>Permitting &amp; Env. Compliance Subcommittee, Nevada County QWSG</dd></div>
@@ -1257,11 +1257,12 @@ footer .colophon {
       <div class="ex-sub">Functional CEQA equivalent for commercial timber projects.</div>
       <div class="ex-body">
         <dl>
+          <dt>§1038.3</dt><dd><strong>Forest Resilience Exemption</strong> (formerly Forest Fire Prevention). <strong>Start here for thinning and fuel reduction</strong> that breaks up ladder fuels and crown continuity. Harvest area up to <strong>500 ac</strong> of timberland rated Moderate / High / Very High on the FHSZ map; only trees <strong>under 30″ DBH</strong> (dead or dying to 36″, ≤10% of volume); retain the six largest trees per acre and ≥30% canopy on 80% of the area; temporary roads only; RPF prepares the notice and marks the trees. Renamed by AB 2276 and extended to <strong>Jan&nbsp;1, 2031</strong>.</dd>
           <dt>§1038(c)</dt><dd><strong>Structure Protection.</strong> Trees within 150 ft of an approved &amp; legally permitted structure. No clearcut / seed tree / shelterwood removal. Subsection (c)(6) reaches <strong>150–300 ft</strong> from a habitable structure where the post-harvest stand meets stocking standards, QMD increases, and an RPF certifies more moderate fire behavior.</dd>
-          <dt>§1038(b) / (d)</dt><dd><strong>Dead, Dying, or Diseased / Drought Mortality.</strong> Up to 10% of volume per acre, or only trees affected by drought mortality (RPF stump-mark certification required).</dd>
+          <dt>§1038(b)</dt><dd><strong>Dead, Dying, or Diseased.</strong> Only dead, dying or diseased trees of any size (as defined in §895.1), fuelwood or split products, in amounts <strong>under 10% of the stand’s average volume per acre</strong>. That is a volume limit, not an acreage limit. No distance limit from roads or structures, and not a pathway for general thinning. Removing slash and woody debris outside a WLPZ also qualifies.</dd>
+          <dt>§1038(d)</dt><dd><strong>Drought Mortality.</strong> Only trees affected by drought mortality (RPF stump-mark certification required).</dd>
           <dt>§1038(e)</dt><dd><strong>Oak Woodland Exemption.</strong> Cutting/removal of trees to restore and conserve California black oak (<em>Quercus kelloggii</em>) or Oregon white oak (<em>Quercus garryana</em>) woodlands and associated grasslands. ≤300 ac per ownership per planning watershed per 5-year period. Stand must have ≥35 ft²/ac of living oak basal area; post-harvest conifer stocking &lt;25% of total; harvested conifers within 300 ft of a qualifying oak ≥4″ DBH. <strong>AB 2276 (Wood, 2024)</strong> revised the exemption; the current rule text (operative Jan&nbsp;15, 2025 by emergency rulemaking) allows removal of conifers up to <strong>30″ DBH</strong> — larger only where necessary for restoration, with written RPF justification and consultation with the Director — and requires retaining ≥80% of pre-treatment oak basal area.</dd>
           <dt>§1038(g)</dt><dd><strong>Wildfire-killed trees.</strong> Dead or dying trees within 300 ft of an approved structure (or a structure the fire damaged), under a current emergency proclamation or within three years of the fire with RPF certification.</dd>
-          <dt>§1038.3</dt><dd><strong>Forest Resilience Exemption</strong> (formerly Forest Fire Prevention). Harvest area up to <strong>500 ac</strong> of timberland rated Moderate / High / Very High on the FHSZ map; only trees <strong>under 30″ DBH</strong> (dead or dying to 36″, ≤10% of volume); retain the six largest trees per acre and ≥30% canopy on 80% of the area; temporary roads only; RPF prepares the notice and marks the trees. Renamed by AB 2276 and extended to <strong>Jan&nbsp;1, 2031</strong>.</dd>
         </dl>
         <p style="margin-top:10px"><strong>For non-exempt commercial work:</strong> THP (5-yr), NTMP (≤2,500 ac; 4,000 ac from Jan&nbsp;1, 2027 under AB&nbsp;442), WFMP (≤15,000 ac from 2027), or PTEIR.</p>
         <p style="margin-top:8px;font-size:12.5px;color:var(--ink-mute);">The FPA program is a Certified Regulatory Program under PRC §21080.5 — THP/NTMP review is the functional equivalent of an EIR.</p>
@@ -1695,11 +1696,23 @@ footer .colophon {
       stack: true,
       opts: [
         { v: 'oak', l: 'Conifer-encroached black oak / Oregon white oak woodland', d: '≥ 35 ft² per acre of living oak basal area; harvest is conifer release' },
-        { v: 'deaddying', l: 'Mostly dead, dying or diseased trees', d: 'Under 10 % of average stand volume per acre' },
+        { v: 'deaddying', l: 'Dead, dying or diseased trees only', d: 'Trees that meet the 14 CCR §895.1 definitions, or fuelwood and split products. No live-tree thinning' },
+        { v: 'slash', l: 'Slash and woody debris removal only', d: 'Removing existing slash or down woody material, for biomass or otherwise, with no trees cut' },
         { v: 'drought', l: 'Drought or beetle mortality on substantially damaged timberland', d: 'RPF-certified mortality salvage' },
         { v: 'firekilled', l: 'Fire-killed trees within 300 ft of structures', d: 'Wildfire within the last three years, or under a current proclamation' },
         { v: 'plan', l: 'An approved THP, NTMP or WFMP already covers it' },
         { v: 'other', l: 'None of these' }
+      ]
+    },
+    {
+      id: 'ddvolume', type: 'single',
+      when: p => has(p, 'activities', 'commercial') && p.land !== 'federal' && has(p, 'timber', 'deaddying'),
+      q: 'Is the dead, dying or diseased harvest under 10 % of the stand’s average volume per acre?',
+      sub: 'This is a volume limit, not an acreage limit or a share of the trees. An RPF can estimate it from cruise or plot data.',
+      opts: [
+        { v: 'yes', l: 'Yes, an RPF has estimated it under 10 %' },
+        { v: 'no', l: 'No, 10 % or more of the volume' },
+        { v: 'unknown', l: 'Not estimated yet' }
       ]
     }
   ];
@@ -1733,8 +1746,6 @@ footer .colophon {
   function isCeqaProject (p) { return p.trigger ? p.trigger !== 'none' : null; }
   function isPublicLead (p) { return !!p.trigger && p.trigger !== 'none' && p.trigger !== 'unsure'; }
   function fpaApplies (p) { return has(p, 'activities', 'commercial') && (p.land === 'private' || p.land === 'public' || p.land === 'mixed'); }
-  // Work keyed to roads or structures: roadside, defensible-space or hazard-tree work, an evacuation route, or within 300 ft of structures.
-  function roadOrStructureFocused (p) { return any(p, 'activities', ['roadside', 'defspace', 'hazard']) || has(p, 'community', 'evac') || withinFt(p, 300) === true; }
 
   // finding constructors: ok (meets), chk (confirm), no (fails)
   const ok  = t => ({ s: 'ok', t });
@@ -2035,14 +2046,28 @@ footer .colophon {
     },
     {
       id: 'fpa-b', kind: 'forest', tag: 'programmatic', card: '#ex-8',
-      name: 'FPR §1038(b) — dead, dying or diseased', cite: '14 CCR §1038(b)',
-      // Shown only for road- or structure-focused work: a local-practice screen, not a limit in the rule text.
-      gate: p => fpaApplies(p) && has(p, 'timber', 'deaddying') && roadOrStructureFocused(p),
-      test: () => [
-        ok('Dead, dying or diseased trees under 10 % of average stand volume per acre'),
-        ok('Work is focused on roads or structures — where local practitioners report this exemption is used. The rule text itself sets no distance limit'),
-        doc('Slash and debris removal outside WLPZs; LTO notice to CAL FIRE')
-      ]
+      name: 'FPR §1038(b) — dead, dying or diseased trees; slash and debris', cite: '14 CCR §1038(b)',
+      // Screened on the rule's own tests: what is cut (dead, dying or diseased trees, fuelwood,
+      // split products) and how much (under 10 % of average volume per acre). No location limit.
+      // A third prong, removing slash and woody debris outside a WLPZ, is screened on location only (Dec 8, 2026 reviewer feedback).
+      gate: p => fpaApplies(p) && any(p, 'timber', ['deaddying', 'slash']),
+      test: p => {
+        const f = [];
+        if (has(p, 'timber', 'deaddying')) {
+          f.push(ok('Harvest limited to dead, dying or diseased trees (14 CCR §895.1 definitions), fuelwood or split products'));
+          f.push(p.ddvolume === 'yes' ? ok('Under 10 % of the stand’s average volume per acre, per an RPF estimate')
+            : p.ddvolume === 'no' ? (has(p, 'timber', 'slash') ? chk('10 % or more of average volume per acre, over the §1038(b) limit for the dead-tree harvest. Only the slash and debris removal could still go under §1038(b)') : no('10 % or more of average volume per acre, over the §1038(b) limit'))
+            : chk('Have an RPF confirm the harvest is under 10 % of average volume per acre. It is a volume limit, not acreage or tree count'));
+        }
+        if (has(p, 'timber', 'slash')) {
+          f.push(ok('Removal of slash and woody debris, which §1038(b) covers with no volume limit'));
+          f.push(has(p, 'resources', 'riparian') ? chk('Slash and debris removal qualifies only outside a Watercourse and Lake Protection Zone (WLPZ). Have an RPF map the WLPZ and keep the removal out of it')
+            : doc('Keep slash and debris removal outside any Watercourse and Lake Protection Zone (WLPZ)'));
+        }
+        if (any(p, 'activities', ['thin', 'fuelbreak'])) f.push(chk('§1038(b) does not cover live-tree thinning or general fuel reduction. For that work, start with the §1038.3 Forest Resilience Exemption'));
+        f.push(doc(has(p, 'timber', 'slash') ? 'The notice is good for one year' : 'Removing slash and woody debris outside a WLPZ also qualifies; the notice is good for one year'));
+        return f;
+      }
     },
     {
       id: 'fpa-d', kind: 'forest', tag: 'programmatic', card: '#ex-8',
@@ -2071,6 +2096,7 @@ footer .colophon {
       gate: p => fpaApplies(p),
       test: p => {
         const f = [];
+        if (any(p, 'activities', ['thin', 'fuelbreak', 'defspace', 'roadside'])) f.push(ok('Thinning or fuel reduction that breaks up ladder fuels and crown continuity: the work this exemption is written for'));
         const z = zone(p);
         f.push(z === null ? chk('Timberland must be rated Moderate, High or Very High on the FHSZ map') : (z === 'vh' || z === 'high' || z === 'mod') ? ok('Moderate / High / Very High FHSZ timberland') : no('Site is not in a mapped Moderate, High or Very High zone'));
         f.push(tri(acresLE(p, 500), 'Within the 500-ac harvest-area cap', 'Harvest area capped at 500 ac', 'Over the 500-ac cap'));
@@ -2103,6 +2129,10 @@ footer .colophon {
   ];
 
   // Headline preference when several pathways tie on fit.
+  // Forest Practice tie order: the Forest Resilience Exemption leads, as subcommittee foresters advised (Dec 2026).
+  // A dead-tree-only or slash-only harvest with no thinning or fuel work puts §1038(b) first instead.
+  const FOREST_ORDER = ['fpa-fre', 'fpa-e', 'fpa-c', 'fpa-g', 'fpa-d', 'fpa-b', 'fpa-plan'];
+  const SALVAGE_ORDER = ['fpa-b', 'fpa-fre', 'fpa-e', 'fpa-c', 'fpa-g', 'fpa-d', 'fpa-plan'];
   const HEADLINE_ORDER = ['nepa', 'sb131c', 'sb131d', 'sb131b', 'sb131a', 'serp', 'existing', 'class33', 'class4', 'class1', 'class78', 'emergency', 'planning', 'sb1370', 'calvtp', 'standard'];
 
   // Fit is decided by conditions only: an unmet condition → unlikely; an
@@ -2126,7 +2156,9 @@ footer .colophon {
     });
     const ceqaRows = rows.filter(r => r.relevant && r.pw.kind !== 'forest' && r.pw.id !== 'standard');
     const forestRows = rows.filter(r => r.relevant && r.pw.kind === 'forest');
-    const sortRows = list => list.slice().sort((a, b) => (FIT_RANK[a.fit] - FIT_RANK[b.fit]) || (HEADLINE_ORDER.indexOf(a.pw.id) - HEADLINE_ORDER.indexOf(b.pw.id)));
+    const salvageOnly = any(p, 'timber', ['deaddying', 'slash']) && !any(p, 'activities', ['thin', 'fuelbreak', 'defspace', 'roadside']);
+    const order = id => (id.indexOf('fpa-') === 0 ? (salvageOnly ? SALVAGE_ORDER : FOREST_ORDER) : HEADLINE_ORDER).indexOf(id);
+    const sortRows = list => list.slice().sort((a, b) => (FIT_RANK[a.fit] - FIT_RANK[b.fit]) || (order(a.pw.id) - order(b.pw.id)));
     return { ceqa, ceqaRows: sortRows(ceqaRows), forestRows: sortRows(forestRows), hidden: rows.filter(r => !r.relevant) };
   }
 
@@ -2134,7 +2166,6 @@ footer .colophon {
   function sideNotes (p) {
     const n = [];
     if (has(p, 'activities', 'commercial')) n.push(p.land === 'federal' ? 'Federal timber sales run under NEPA and federal contracting — the Forest Practice Act does not apply on federal land.' : '<strong>Engage an RPF early.</strong> A Registered Professional Forester must prepare or co-sign every Forest Practice document and stump-mark most §1038 exemptions.');
-    if (fpaApplies(p) && has(p, 'timber', 'deaddying') && !roadOrStructureFocused(p)) n.push('<strong>FPR §1038(b)</strong> (dead, dying or diseased trees, under 10 % of volume) is not listed: local practitioners report it is used for work along roads and near structures. The rule text sets no distance limit — ask the CAL FIRE unit’s Forest Practice inspector whether it could cover this harvest.');
     if (has(p, 'activities', 'rxfire')) n.push('Burn permits, smoke-management plans and air-district approvals are separate from CEQA. <strong>AB 1699 (PRC §21080.49.1)</strong> exempts CAL FIRE’s own actions assisting a burn; it does not exempt your burn.');
     if (has(p, 'resources', 'riparian')) n.push('Expect a CDFW §1602 agreement and a Water Board 401 / WDR (the SRGO general order for restoration) whatever the CEQA pathway.');
     if (has(p, 'resources', 'listed')) n.push('CESA take authorization is separate from CEQA. Where take is likely, SB 1370 is unavailable and Class 33 / Class 4 become hard to defend.');
@@ -2346,6 +2377,8 @@ footer .colophon {
 
   function reset () { state.answers = {}; state.confirmed = {}; render(); }
   function render () { renderFlow(); renderResult(); }
+  const qCount = document.getElementById('q-count');
+  if (qCount) qCount.textContent = QUESTIONS.length; // keep the hero count in step with QUESTIONS
 
   render();
 })();

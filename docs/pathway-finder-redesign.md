@@ -116,10 +116,10 @@ AB 1699 entries rely on the page's existing Oct 2026 content (bill text on legin
 | **SB 1370** §§4240–4243 | start inside Jan 1, 2027 – Jan 1, 2029; not "none" for plan identification; no pesticides; ≥1,000 ac forest; Rx fire in chaparral/CSS; defensible space >200 ft | plan identification unknown; site inside a Nevada County CWPP High or Highest Priority area (state acceptance not yet confirmed); CESA/NPPA take permit; fuel break ≤300 ft wide; roadside ≤100 ft; federal land |
 | **CalVTP PEIR** | federal responsibility area | non-public proponent; LRA until the SPEIR is certified; commercial timber; new roads; chaparral/CSS (SPR CHAP-CSS-1) |
 | **§1038(c)** | >300 ft from structures | 150–300 ft under (c)(6) |
-| **§1038(b)** | — (scored only when the stand is mostly dead/dying/diseased <10 % of volume **and** the work is road- or structure-focused: roadside, defensible-space or hazard-tree work, an evacuation route, or within 300 ft of structures) | — |
+| **§1038(b)** | ≥10 % of average volume per acre | volume not yet estimated by an RPF; live-tree thinning or fuel-break work in the same profile (point to §1038.3); slash and debris removal with riparian resources (WLPZ) |
 | **§1038(d)** | >500 ac | — |
 | **§1038(e)** | >300 ac per ownership per watershed per 5 yr | oak woodland stand conditions; conifers >30″ only where necessary |
-| **§1038.3** | FHSZ not Mod/High/VH; >500 ac; live trees >30″ | — |
+| **§1038.3** | FHSZ not Mod/High/VH; >500 ac; live trees >30″ | — (leads the Forest Practice list on ties, except for a dead-tree-only or slash-only harvest, where §1038(b) leads) |
 | **§1038(g)** | — | — |
 | **THP/NTMP/WFMP/PTEIR** | — | always "possible" unless an approved plan exists |
 
@@ -204,14 +204,22 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    does not allow `fonts.googleapis.com` / `fonts.gstatic.com`, so the page's Newsreader /
    IBM Plex fonts are blocked and it renders in fallback fonts. Either self-host the fonts
    (as `public/maps` does) or add the origins.
-9. **§1038(b) is screened by local practice, not by the rule (Dec 2026).** Reviewers at the
-   Dec 4, 2026 subcommittee retreat said §1038(b) is really only used near structures and
-   roads and should not appear for projects that are not focused there. The rule text
-   (14 CCR §1038(b)) has no distance limit: it covers dead, dying or diseased trees of any
-   size under 10 % of average volume per acre. The engine now hides §1038(b) unless the
-   work is road- or structure-focused, says so in the finding, and prints a side note when
-   a dead/dying stand is selected but the exemption is hidden. Confirm the practice reading
-   with the CAL FIRE unit's Forest Practice inspector.
+9. **§1038(b) is screened on the rule's own tests (revised Dec 8, 2026).** A Dec 7 version
+   hid §1038(b) unless the work was road- or structure-focused, as a reading of the Dec 4
+   retreat discussion. Subcommittee foresters (Dillon Sheedy, RPF; Katherine Benedict, RPF)
+   corrected that on Dec 8: the concern was never location. 14 CCR §1038(b) covers
+   harvesting dead, dying or diseased trees of any size (§895.1 definitions), fuelwood or
+   split products in amounts under 10 % of the average volume per acre, or removing slash
+   and woody debris outside a WLPZ. The 10 % is a volume limit, not acreage or a share of
+   trees, and the exemption is not a pathway for general thinning or fuel reduction. The
+   engine now shows §1038(b) whenever the stand is dead, dying or diseased, asks whether an
+   RPF has put the harvest under 10 % of volume (a `no` makes it Unlikely; not yet estimated
+   makes it confirm), flags it when the profile also includes thinning or fuel-break work,
+   and sorts the §1038.3 Forest Resilience Exemption first among Forest Practice fits, as
+   both foresters advised, except for a dead-tree-only harvest. A `timber` answer for slash
+   and woody debris removal only (Dillon Sheedy's third prong) also shows §1038(b), with no
+   volume question; it is a "confirm" when the profile flags riparian resources, since that
+   prong is limited to removal outside a WLPZ.
 
 ## Maintaining the engine
 
