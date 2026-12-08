@@ -186,11 +186,10 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    this. CAL FIRE's CWPP Guide (2024, part of the California CWPP Toolkit) supports the
    area-based reading: a CWPP "must identify and prioritize areas for hazardous fuel
    reduction treatments", it must carry an action plan with specific fuel-reduction
-   actions, and a valid plan needs CAL FIRE's signed approval. County OES staff gave the
-   same reading in writing on Dec 7, 2026, as their understanding and not as a formal
-   County position: a project counts when it is inside a prioritized area and carries out
-   an action named in the CWPP's action plans. The finder answer and finding now carry that
-   second condition. It still scores SB 1370 as "confirm", not "met", for two reasons. The
+   actions, and a valid plan needs CAL FIRE's signed approval. On that reading a project
+   counts when it is inside a prioritized area and carries out an action named in the
+   CWPP's action plans; the finder answer and finding carry both conditions. It still
+   scores SB 1370 as "confirm", not "met", for two reasons. The
    guide says what a CWPP must contain; as of Dec 7, 2026 nothing published says the SB 1370
    reviewers will read "identified" in PRC §4240(b)(1)(B) the same way (checked that day:
    the Task Force and CalEPA streamlining pages, the Dec 2025 Environmental Protection
