@@ -82,8 +82,11 @@ used Class 4, some of them very large (reforestation of about 9,200 ac; recovery
 
 ### Limits
 
-- **CEQAnet is not every notice.** A local agency may file a notice only with its county
-  clerk. This count covers what reached the State Clearinghouse.
+- **CEQAnet may miss some 2022–2023 notices.** Before 2024 a local agency could file a
+  notice only with its county clerk. Since Jan 1, 2024, SB 69 requires a notice filed with
+  the county clerk to be filed with OPR as well (OPR memo, Dec 5, 2023), so gaps should be
+  limited to the first two years of the count. This count covers what reached the State
+  Clearinghouse.
 - **The keyword screen can miss projects** whose title and description use none of the terms.
 - **Categories are one reader's judgment** from titles and summaries, not from the full notice.
 - **Method and survey figures are floors.** They come from short summary fields; 41 Class 4

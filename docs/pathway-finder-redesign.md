@@ -108,7 +108,7 @@ AB 1699 entries rely on the page's existing Oct 2026 content (bill text on legin
 | **SERP** §21080.56 | purpose is structure protection / defensible space / evacuation corridor; fuels-driven project with none of the restoration elements in place; no non-habitat construction | fuels-driven project that could be redesigned around habitat (Sierra Foothill precedent); any restoration element missing (named species, ecological prescriptions, maintenance and monitoring plan, survey budget); defensible-space or roadside components; commercial sale; determinations before Jan 1, 2030 |
 | **Existing document** | — | §15162 no-new-impacts test |
 | **Class 33** §15333 | ≤5 ac; purpose is structure protection / defensible space / evacuation corridor; no hazardous materials | fuels-driven project that could be redesigned around habitat; listed species impact not significant |
-| **Class 4** §15304 | no new roads/major grading; >3,000 ac (judgment line, see open question 7); mapped critical habitat / listed species (§15300.2(a)); scenic highway; Cortese list | Rx fire only; herbicide; 50–3,000 ac; ground-disturbing equipment work or method undecided; cultural, riparian, steep slopes; records not checked |
+| **Class 4** §15304 | no new roads/major grading; >3,000 ac (judgment line, see open question 7); mapped critical habitat / listed species (§15300.2(a)); scenic highway; Cortese list | Rx fire only; herbicide; 300–3,000 ac (300–1,000 worded "possible", 1,000–3,000 "less likely"); commercial component; ground-disturbing equipment work or method undecided; cultural, riparian, steep slopes; records not checked |
 | **Class 1** §15301 | must be maintenance of an existing treatment; no herbicide (§15301(h)); no new roads; scenic / Cortese | cultural; listed species as unusual circumstance |
 | **Class 7/8** | regulatory agency lead; no road construction | "construction activities" exclusion |
 | **§15269 emergency** | a current declaration covers the work | near-term action, not a long-term project (§15269(c)) |
@@ -225,6 +225,16 @@ and SB 1370, and the NOE / 35-day limitations reminder.
    the basis for broadcast burning" finding is replaced by one that says burning is filed
    under Class 4 and asks the user to confirm the burn stays minor. Question 6 is still
    open: 50–300 ac stays *confirm*, so only projects of 50 ac or less score *Likely*.
+   **Dec 8, 2026: settled by the subcommittee foresters.** Dillon Sheedy (RPF, Truckee
+   Fire) proposed, and Katherine Benedict (RPF) agreed, a four-tier scale: under 300 ac
+   *Likely*, 300–1,000 ac *Possible*, 1,000–3,000 ac *less likely*, over 3,000 ac *Unlikely*.
+   The engine now scores 50–300 ac as `ok` (so a clean small or mid-size project can reach
+   *Likely*, which also answers question 6), keeps 300–3,000 ac as *confirm*, and words the
+   1,000–3,000 band "Less likely". The finder still has three fit tiers, so "less likely"
+   is a wording inside *Possible*, not its own tier. Both foresters also said Class 4 is
+   used only for non-commercial work (no products sold, bartered or traded). §15304's text
+   does not say so, so a commercial component now adds a *confirm* finding rather than an
+   *Unlikely*.
 8. **Pre-existing, out of scope:** the site CSP (`next.config.js` `style-src` / `font-src`)
    does not allow `fonts.googleapis.com` / `fonts.gstatic.com`, so the page's Newsreader /
    IBM Plex fonts are blocked and it renders in fallback fonts. Either self-host the fonts

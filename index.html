@@ -1167,7 +1167,7 @@ footer .colophon {
         <p><strong>Unusual circumstances.</strong> T&amp;E species, steep-slope erosion from heavy equipment, or other site conditions creating a reasonable possibility of significant effect — document routine conditions and any CDFW consultation.</p>
         <p><strong>Cumulative impact.</strong> Individually minor treatments may fail collectively when one of several planned phases on the same landscape.</p>
         <p><strong>Scenic, historical, hazardous.</strong> Damage to state-designated scenic-highway views, listed historical resources, or Cortese-list sites also disqualifies.</p>
-        <p><strong>Scale.</strong> No hard acreage cap; scale is the lead agency’s call. In a count of fuels and forest notices filed on CEQAnet for six Sierra counties from 2022 through 2026, 143 of 205 projects cited Class 4. Of the 100 that gave an acreage, 54 were 50&nbsp;ac or less, 33 were between 50 and 300&nbsp;ac, eight were between 300 and 1,000&nbsp;ac, and five exceeded 1,000&nbsp;ac (the largest about 2,300&nbsp;ac). The larger the footprint, the more the NOE has to show why the overall impact stays minor. A filed notice shows what an agency was willing to sign, not that it would survive a challenge.</p>
+        <p><strong>Scale.</strong> No hard acreage cap; scale is the lead agency’s call. In a count of fuels and forest notices filed on CEQAnet for six Sierra counties from 2022 through 2026, 143 of 205 projects cited Class 4. Of the 100 that gave an acreage, 54 were 50&nbsp;ac or less, 33 were between 50 and 300&nbsp;ac, eight were between 300 and 1,000&nbsp;ac, and five exceeded 1,000&nbsp;ac (the largest about 2,300&nbsp;ac). The larger the footprint, the more the NOE has to show why the overall impact stays minor. The finder follows the scale the subcommittee’s foresters suggested: under 300&nbsp;ac a likely fit, 300 to 1,000&nbsp;ac possible, 1,000 to 3,000&nbsp;ac less likely, over 3,000&nbsp;ac unlikely. Practitioners use Class 4 for non-commercial work, where no forest products are sold, bartered or traded. A filed notice shows what an agency was willing to sign, not that it would survive a challenge.</p>
       </div>
       <div class="ex-foot">
         <span>Most common basis for hand-crew fuel-reduction NOEs</span>
@@ -1350,7 +1350,7 @@ footer .colophon {
           <div>
             <span class="tag">Process · always</span>
             <h4>Document the exemption basis with a memo to file.</h4>
-            <p>For statutory exemptions, file a Notice of Exemption with OPR or the county clerk to start the 35-day statute of limitations.</p>
+            <p>For statutory exemptions, file a Notice of Exemption to start the 35-day statute of limitations: a local agency files with the county clerk and, since Jan&nbsp;1, 2024 (SB&nbsp;69), with OPR as well; a state agency files with OPR.</p>
           </div>
         </div>
       </div>
@@ -1893,13 +1893,14 @@ footer .colophon {
         if (has(p, 'activities', 'rxfire') && !any(p, 'activities', ['thin', 'defspace', 'roadside', 'fuelbreak', 'hazard'])) f.push(chk('Prescribed and cultural burning is filed under Class 4 in practice — 32 of 143 Class 4 fuels notices in a six-county count include it and 17 are burn-only. Confirm the burn stays a minor alteration: low intensity, control lines on existing roads or hand-cut line. SB 131(a), the CalVTP PEIR or a CAL FIRE VMP agreement may fit better'));
         if (has(p, 'activities', 'roads')) f.push(no('New permanent roads or major grading are outside Class 4'));
         if (has(p, 'activities', 'herbicide')) f.push(chk('Herbicide is not named in §15304. Some agencies do file Class 4 with herbicide (14 of 143 Class 4 fuels notices in a six-county count) — expect to explain why its use stays minor, or pair it with a separate analysis'));
-        const a = acresLE(p, 50);
-        // Scale bands follow the Dec 2026 six-county CEQAnet count (docs/ceqanet-class4-sample.md): no legal cap; the 3,000-ac line is a judgment call.
-        f.push(a === true ? ok('Small footprint')
-          : acresLE(p, 300) ? chk('No acreage cap. A third of filed Class 4 fuels notices fall between 50 and 300 ac (33 of 100 reporting acreage in a six-county count); the lead agency decides whether the overall impact stays minor — document why')
-          : acresLE(p, 1000) ? chk('Over 300 ac is less common under Class 4 but is filed (13 of 100 notices reporting acreage in a six-county count). Expect to show why the alteration is still minor, or compare CalVTP')
-          : acresLE(p, 3000) ? chk('Over 1,000 ac is uncommon under Class 4 but is filed: 5 of 100 notices reporting acreage in a six-county count, the largest about 2,300 ac. A “minor alteration” finding is harder to defend at this scale — expect to justify it, or compare CalVTP')
-          : p.acres ? no('No Class 4 fuels notice in a six-county count exceeds about 2,300 ac — over 3,000 ac a “minor alteration” finding is hard to defend; CalVTP or a standard document fits better')
+        // Scale bands follow the Dec 2026 six-county CEQAnet count (docs/ceqanet-class4-sample.md) and the
+        // subcommittee foresters' four-tier scale (Dec 8, 2026): under 300 ac likely, 300–1,000 possible,
+        // 1,000–3,000 less likely, over 3,000 unlikely. §15304 sets no acreage cap; the lines are judgment calls.
+        f.push(acresLE(p, 50) === true ? ok('Small footprint')
+          : acresLE(p, 300) ? ok('Under 300 ac, the range where most Class 4 fuels notices are filed (87 of 100 reporting acreage in a six-county count). No acreage cap; the lead agency still decides whether the overall impact stays minor')
+          : acresLE(p, 1000) ? chk('Possible at 300 to 1,000 ac. It is less common under Class 4 but is filed (8 of 100 notices reporting acreage in a six-county count). Expect to show why the alteration is still minor, or compare CalVTP')
+          : acresLE(p, 3000) ? chk('Less likely at 1,000 to 3,000 ac. It is uncommon under Class 4 but is filed: 5 of 100 notices reporting acreage in a six-county count, the largest about 2,300 ac. A “minor alteration” finding is harder to defend at this scale, so expect to justify it, or compare CalVTP')
+          : p.acres ? no('No Class 4 fuels notice in a six-county count exceeds about 2,300 ac. Over 3,000 ac a “minor alteration” finding is hard to defend; CalVTP or a standard document fits better')
           : chk('Scale matters — large footprints weaken the “minor” finding'));
         const w = withinFt(p, 100);
         f.push(w === true ? ok('Fits the §15304(i) fuel-management example (30 ft, or 100 ft where the fire agency requires it)') : doc('Beyond the §15304(i) 30 / 100-ft example — rely on the general minor-alteration language and the forestry carve-out, with RPF attestation (PRC §753)'));
@@ -1918,7 +1919,10 @@ footer .colophon {
         if (has(p, 'resources', 'unsurveyed')) f.push(chk('Run CNDDB / BIOS and a CHRIS records search before relying on any categorical exemption'));
         if (has(p, 'resources', 'none')) f.push(ok('Records check clean — address each §15300.2 exception in the NOE'));
         f.push(doc('Address §15300.2(b) cumulative impact in the NOE — individually minor phases on the same landscape can fail collectively'));
-        if (has(p, 'activities', 'commercial')) f.push(doc('Healthy mature tree removal is allowed only for forestry or agricultural purposes — RPF attestation citing PRC §753'));
+        if (has(p, 'activities', 'commercial')) {
+          f.push(chk('Local practitioners use Class 4 only where no forest products are sold, bartered or traded. §15304’s text does not say so, but a sale brings in the Forest Practice Act and makes a “minor alteration” finding harder; confirm with the lead agency'));
+          f.push(doc('Healthy mature tree removal is allowed only for forestry or agricultural purposes — RPF attestation citing PRC §753'));
+        }
         return f;
       }
     },
@@ -2151,7 +2155,7 @@ footer .colophon {
     if (has(p, 'timber', 'oak') || (has(p, 'activities', 'restoration') && !has(p, 'activities', 'commercial'))) n.push('<strong>PRC §21083.4 oak-woodland check:</strong> thinning encroaching conifers to maintain the woodland is generally not “conversion”; confirm against the county oak ordinance.');
     if (has(p, 'activities', 'herbicide')) n.push('Herbicide closes two doors: Class 1 (§15301(h)) and SB 1370 both exclude pesticide use. CalVTP covers herbicide as a treatment activity.');
     if (has(p, 'plans', 'maintenance')) n.push('Projects approved under the March 2025 Emergency Proclamation lost their CEQA cover for maintenance when the window closed — this profile is the place to pick the successor pathway.');
-    n.push('Whatever the basis, <strong>document it with a memo to file and file the Notice of Exemption</strong> (OPR or county clerk) to start the 35-day limitations period.');
+    n.push('Whatever the basis, <strong>document it with a memo to file and file the Notice of Exemption</strong> (county clerk and OPR for a local agency, OPR for a state agency) to start the 35-day limitations period.');
     return n;
   }
 
